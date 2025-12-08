@@ -1168,49 +1168,78 @@ class SmartChunker:
         return section_chunks, parents_sorted
 
     def _detect_heading_level(self, text: str) -> Tuple[Optional[int], str]:
-        """识别标题层级和标题文本"""
+        """
+        识别标题层级和标题文本
+
+        改进：跳过常见页眉/页脚，允许在前几行寻找标题。
+        """
         if not text:
             return None, ""
 
-        first_line = text.strip().split('\n', 1)[0].strip()
+        lines = text.strip().split('\n')
 
-        # 层级1：第×节/章/部分
-        m = re.match(r'^(第[一二三四五六七八九十\d]+[章节部分])\s*(.*)', first_line)
-        if m:
-            title = f"{m.group(1)} {m.group(2)}".strip() if m.group(2) else m.group(1)
-            return 1, title
+        header_footer_patterns = [
+            r'^\d{4}年\s*年度报告',    # 2020年年度报告 / 2020年 年度报告
+            r'^\d{4}年\s*年报',        # 2020年年报
+            r'^第?\s*\d+\s*/\s*\d+$',  # 1 / 209
+            r'^【表格内容】$',          # 【表格内容】
+            r'^第?\s*\d+\s*页',        # 第1页
+            r'^\s*\d+\s*$',            # 纯数字页码
+        ]
 
-        # 层级2：一、xxx 或 一.xxx
-        m = re.match(r'^([一二三四五六七八九十]+[、.])\s*(.*)', first_line)
-        if m:
-            title = f"{m.group(1)} {m.group(2)}".strip()
-            return 2, title
+        max_lines = min(5, len(lines))
 
-        # 层级3：（一）xxx 或 (一)xxx
-        m = re.match(r'^([（(][一二三四五六七八九十]+[)）])\s*(.*)', first_line)
-        if m:
-            title = f"{m.group(1)} {m.group(2)}".strip()
-            return 3, title
+        for i in range(max_lines):
+            line = lines[i].strip()
 
-        # 层级4：1、xxx / 1. xxx / 1．xxx
-        # 需要额外验证：排除明显是正文的情况
-        m = re.match(r'^(\d+[、.．])\s*(.*)', first_line)
-        if m:
-            candidate_title = m.group(2).strip()
-            # 排除条件：
-            # 1. 标题部分太长（超过50字符，真正的标题通常较短）
-            # 2. 以年份开头（如 "2019年"，通常是正文）
-            # 3. 包含句子结尾标点（如句号，表示是完整句子而非标题）
-            # 4. 包含逗号后跟长内容（通常是正文描述）
-            is_likely_title = (
-                len(candidate_title) <= 50 and
-                not re.match(r'^\d{4}年', candidate_title) and
-                not re.search(r'[。！？]$', candidate_title) and
-                not (re.search(r'，', candidate_title) and len(candidate_title) > 30)
-            )
-            if is_likely_title:
+            if not line:
+                continue
+
+            # 跳过疑似页眉/页脚
+            if any(re.match(p, line) for p in header_footer_patterns):
+                continue
+
+            # 层级1：第×节/章/部分
+            m = re.match(r'^(第[一二三四五六七八九十\d]+[章节部分])\s*(.*)', line)
+            if m:
+                title = f"{m.group(1)} {m.group(2)}".strip() if m.group(2) else m.group(1)
+                return 1, title
+
+            # 层级2：一、xxx 或 一.xxx
+            m = re.match(r'^([一二三四五六七八九十]+[、.])\s*(.*)', line)
+            if m:
                 title = f"{m.group(1)} {m.group(2)}".strip()
-                return 4, title
+                return 2, title
+
+            # 层级3：（一）xxx 或 (一)xxx
+            m = re.match(r'^([（(][一二三四五六七八九十]+[)）])\s*(.*)', line)
+            if m:
+                title = f"{m.group(1)} {m.group(2)}".strip()
+                return 3, title
+
+            # 层级4：1、xxx / 1. xxx / 1．xxx
+            # 需要额外验证：排除明显是正文的情况
+            m = re.match(r'^(\d+[、.．])\s*(.*)', line)
+            if m:
+                candidate_title = m.group(2).strip()
+                # 排除条件：
+                # 1. 标题部分太长（超过50字符，真正的标题通常较短）
+                # 2. 以年份开头（如 "2019年"，通常是正文）
+                # 3. 包含句子结尾标点（如句号，表示是完整句子而非标题）
+                # 4. 包含逗号后跟长内容（通常是正文描述）
+                is_likely_title = (
+                    len(candidate_title) <= 50 and
+                    not re.match(r'^\d{4}年', candidate_title) and
+                    not re.search(r'[。！？]$', candidate_title) and
+                    not (re.search(r'，', candidate_title) and len(candidate_title) > 30)
+                )
+                if is_likely_title:
+                    title = f"{m.group(1)} {m.group(2)}".strip()
+                    return 4, title
+
+            # 遇到明显正文行则提前停止，避免误判正文中的标题片段
+            if len(line) > 80 and ('。' in line or '，' in line):
+                break
 
         return None, ""
 
