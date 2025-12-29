@@ -7,7 +7,7 @@
 import re
 import logging
 import copy
-from typing import List, Optional, Dict, Any, Tuple
+from typing import List, Optional, Dict, Any, Tuple, Set
 
 from .models import (
     DocumentElement, 
@@ -44,6 +44,15 @@ class SmartChunker:
         # 质量阈值
         self.min_chunk_size = self.config.get('min_chunk_size', 50)
         self.min_quality_score = self.config.get('min_quality_score', 0.3)
+
+        # 孤儿清理 / 父子一致性配置（默认开启兜底修复）
+        self.fix_orphan_after_filter = self.config.get('fix_orphan_after_filter', True)
+        self.reassign_orphan_to_same_page = self.config.get('reassign_orphan_to_same_page', True)
+        self.drop_orphan_child = self.config.get('drop_orphan_child', False)
+        self.fail_fast_if_orphan = self.config.get('fail_fast_if_orphan', False)
+        self.orphan_select_strategy = self.config.get('orphan_select_strategy', 'first_on_page')
+        # 父块被删除时是否一起删除子块（默认保留子块，靠兜底修复）
+        self.drop_children_with_missing_parent = self.config.get('drop_children_with_missing_parent', False)
         
         # 分块策略
         self.chunking_strategy = self.config.get('strategy', 'semantic')  # semantic, fixed, sliding
@@ -116,6 +125,9 @@ class SmartChunker:
         # 5. 质量过滤
         parent_chunks = self._filter_low_quality_chunks(parent_chunks, chunk_type="parent")
         child_chunks = self._filter_low_quality_chunks(child_chunks, chunk_type="child")
+
+        # 5.1 过滤后兜底修复孤儿 / 同步父子引用
+        parent_chunks, child_chunks = self._fix_orphan_children(parent_chunks, child_chunks)
         
         # 6. 计算质量指标（信息密度、连贯性分数）
         self._calculate_quality_metrics(parent_chunks, child_chunks)
@@ -134,6 +146,11 @@ class SmartChunker:
         child_chunks = []
         
         for group in table_groups:
+            # 跳过空表（0x0 或无内容），避免生成孤儿
+            if self._is_empty_table_group(group):
+                self.logger.debug("跳过空表格组，未生成父子块: %s", getattr(group, "group_id", "unknown"))
+                continue
+
             # 如果表格内容更像章节/正文（无明显表格结构），降级为文本处理
             if group.table and self._looks_like_heading_text(group.table.content or ""):
                 parent_chunk = self._create_text_parent_chunk(group.table.content, [group.table])
@@ -1050,6 +1067,136 @@ class SmartChunker:
             for child in children:
                 sibling_ids = [c.chunk_id for c in children if c.chunk_id != child.chunk_id]
                 child.sibling_ids = sibling_ids
+
+    def _chunk_entry_page(self, chunk: Chunk) -> Optional[int]:
+        """获取分块的主页码，优先 metadata.page_numbers"""
+        if getattr(chunk, "metadata", None) and getattr(chunk.metadata, "page_numbers", None):
+            for p in chunk.metadata.page_numbers:
+                if p is not None:
+                    return p
+        if getattr(chunk, "page_number", None) is not None:
+            return chunk.page_number
+        return None
+
+    def _chunk_bbox_top(self, chunk: Chunk) -> float:
+        """返回 bbox 顶部 y 坐标，用于排序；缺失时返回正无穷以靠后"""
+        if getattr(chunk, "bbox", None):
+            try:
+                return float(chunk.bbox[1])
+            except Exception:
+                return float("inf")
+        return float("inf")
+
+    def _is_empty_table_group(self, group: TableGroup) -> bool:
+        """判断表格是否为空（0x0 或无内容），避免产出高概率孤儿"""
+        rows = getattr(group.table, "rows", None) if getattr(group, "table", None) else None
+        row_count = len(rows) if rows is not None else 0
+        col_count = len(rows[0]) if rows and rows[0] else 0
+
+        if row_count == 0 or col_count == 0:
+            # 可能 rows 未提供，进一步估算
+            est_rows, est_cols = self._estimate_table_dimensions(group)
+            row_count = max(row_count, est_rows)
+            col_count = max(col_count, est_cols)
+
+        if row_count == 0 or col_count == 0:
+            return True
+
+        content = group.unified_content or (group.table.content if getattr(group, "table", None) else "")
+        return not bool(content.strip())
+
+    def _fix_orphan_children(
+        self,
+        parent_chunks: List[Chunk],
+        child_chunks: List[Chunk],
+    ) -> Tuple[List[Chunk], List[Chunk]]:
+        """过滤后兜底修复未挂载子块，保证父子引用同步
+
+        典型成因：先建关系再过滤，父块被过滤但子块保留；或空表被跳过未建父块。"""
+        if not self.fix_orphan_after_filter:
+            return parent_chunks, child_chunks
+
+        parent_map: Dict[str, Chunk] = {p.chunk_id: p for p in parent_chunks if getattr(p, "chunk_id", None)}
+        fixed_children: List[Chunk] = []
+
+        stats = {"found": 0, "reassigned": 0, "dropped": 0, "cleared": 0}
+
+        for child in child_chunks:
+            parent_id = getattr(child, "parent_id", None)
+            if parent_id and parent_id in parent_map:
+                fixed_children.append(child)
+                continue
+
+            stats["found"] += 1
+            entry_page = self._chunk_entry_page(child)
+            new_parent: Optional[Chunk] = None
+
+            if self.reassign_orphan_to_same_page and entry_page is not None:
+                candidates: List[Chunk] = []
+                for p in parent_chunks:
+                    pages = []
+                    if getattr(p, "metadata", None) and getattr(p.metadata, "page_numbers", None):
+                        pages = [pp for pp in p.metadata.page_numbers if pp is not None]
+                    if not pages and getattr(p, "page_number", None) is not None:
+                        pages = [p.page_number]
+                    if entry_page in pages:
+                        candidates.append(p)
+
+                if candidates:
+                    # 确定性选择：页码 -> y0 -> chunk_id
+                    candidates.sort(
+                        key=lambda c: (
+                            self._chunk_entry_page(c) or 0,
+                            self._chunk_bbox_top(c),
+                            c.chunk_id,
+                        )
+                    )
+                    new_parent = candidates[0]
+
+            if new_parent:
+                child.parent_id = new_parent.chunk_id
+                fixed_children.append(child)
+                stats["reassigned"] += 1
+            else:
+                if self.drop_orphan_child or self.drop_children_with_missing_parent:
+                    stats["dropped"] += 1
+                    continue
+                child.parent_id = None
+                fixed_children.append(child)
+                stats["cleared"] += 1
+
+        # 同步父块 child_ids，去重
+        children_by_parent: Dict[str, List[str]] = {}
+        for child in fixed_children:
+            if getattr(child, "parent_id", None):
+                children_by_parent.setdefault(child.parent_id, []).append(child.chunk_id)
+
+        for parent in parent_chunks:
+            ids = children_by_parent.get(parent.chunk_id, [])
+            deduped: List[str] = []
+            seen: Set[str] = set()
+            for cid in ids:
+                if cid in seen:
+                    continue
+                seen.add(cid)
+                deduped.append(cid)
+            parent.child_ids = deduped
+
+        remaining_orphans = [c for c in fixed_children if getattr(c, "parent_id", None) is None]
+        if stats["found"] or stats["reassigned"] or stats["dropped"] or stats["cleared"]:
+            self.logger.info(
+                "父子引用修复完成 (after_fix): detected_unlinked_children=%d, reattached=%d, dropped=%d, kept_unlinked=%d, still_unlinked=%d",
+                stats["found"],
+                stats["reassigned"],
+                stats["dropped"],
+                stats["cleared"],
+                len(remaining_orphans),
+            )
+
+        if self.fail_fast_if_orphan and remaining_orphans:
+            raise ValueError(f"Orphan children remaining after fix: {len(remaining_orphans)}")
+
+        return parent_chunks, fixed_children
     
     def _filter_low_quality_chunks(
         self, 
@@ -1533,6 +1680,9 @@ class ChineseFinancialChunker(SmartChunker):
         self._establish_relationships(parent_chunks, child_chunks)
         parent_chunks = self._filter_low_quality_chunks(parent_chunks, chunk_type="parent")
         child_chunks = self._filter_low_quality_chunks(child_chunks, chunk_type="child")
+
+        # 4.1 过滤后兜底修复孤儿 / 同步父子引用
+        parent_chunks, child_chunks = self._fix_orphan_children(parent_chunks, child_chunks)
         
         # 5. 添加财报特定元数据
         self._enrich_financial_metadata(parent_chunks, child_chunks)
@@ -1580,6 +1730,9 @@ class ChineseFinancialChunker(SmartChunker):
         child_chunks = []
         
         for group in table_groups:
+            if self._is_empty_table_group(group):
+                self.logger.debug("跳过空表格组（重要报表），未生成父子块: %s", getattr(group, "group_id", "unknown"))
+                continue
             # 重要报表作为单独的父块
             parent = self._create_financial_statement_chunk(group)
             parent_chunks.append(parent)
