@@ -1261,7 +1261,14 @@ class SmartChunker:
         if not parent_chunks:
             return [], parent_chunks
 
-        parents_sorted = sorted(parent_chunks, key=lambda c: c.start_char or 0)
+        parents_sorted = sorted(
+            parent_chunks,
+            key=lambda c: (
+                c.page_number if c.page_number is not None else 10**9,
+                1 if getattr(c, "is_table", False) else 0,  # 确保正文/标题先于表格
+                c.start_char or 0,
+            ),
+        )
         section_stack: Dict[int, Chunk] = {}
         section_chunks: List[Chunk] = []
 
@@ -1291,6 +1298,7 @@ class SmartChunker:
 
                 section_stack[heading_level] = section_chunk
                 section_chunks.append(section_chunk)
+                section_chunk.metadata.section_path = self._compose_section_path(section_stack)
 
                 # 将当前父块挂到该 SECTION 下
                 chunk.parent_id = section_chunk.chunk_id
