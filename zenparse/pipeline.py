@@ -13,7 +13,7 @@ from .core.logger import get_logger
 from .core.exceptions import ZenParseError
 from .data.pdf_parser import ChineseFinancialPDFParser
 from .data.context_identifier import ChineseFinancialContextIdentifier
-from .data.smart_chunker import ChineseFinancialChunker
+from .data.smart_chunker import ChineseFinancialChunker, fiscal_years_from_filename
 from .data.models import ParentChunk, ChildChunk, TableGroup
 from .data.standards_detector import StandardsDetector
 
@@ -101,22 +101,21 @@ class ZenPipeline:
         child_chunks: List[ChildChunk],
         pdf_path: str,
     ) -> Union[int, None]:
-        """从分块或文件名推断财年"""
-        for chunk in parent_chunks + child_chunks:
-            if getattr(chunk, "metadata", None) and getattr(chunk.metadata, "fiscal_year", None):
-                try:
-                    return int(chunk.metadata.fiscal_year)
-                except (TypeError, ValueError):
-                    continue
+        """优先采用报告标题年份，其次使用一致的分块年份，最后尝试文件名兜底。"""
+        title_years, filename_years = fiscal_years_from_filename(pdf_path)
+        if title_years:
+            return next(iter(title_years)) if len(title_years) == 1 else None
 
-        # 文件名兜底：匹配 20xx
-        m = re.search(r"(20\\d{2})", os.path.basename(pdf_path))
-        if m:
-            try:
-                return int(m.group(1))
-            except (TypeError, ValueError):
-                return None
-        return None
+        chunk_years = set()
+        for chunk in parent_chunks + child_chunks:
+            year = getattr(getattr(chunk, "metadata", None), "fiscal_year", None)
+            if isinstance(year, str) and re.fullmatch(r"[0-9]{4}", year):
+                year = int(year)
+            if isinstance(year, int) and 1900 <= year <= 2099:
+                chunk_years.add(year)
+
+        candidates = chunk_years or filename_years
+        return next(iter(candidates)) if len(candidates) == 1 else None
 
     def process(self, pdf_path: str, source_ref: str = None) -> Tuple[List[ParentChunk], List[ChildChunk], List[TableGroup]]:
         """处理单个 PDF，返回父子分块与表格组"""

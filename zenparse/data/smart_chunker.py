@@ -7,6 +7,7 @@
 import re
 import logging
 import copy
+import os
 from typing import List, Optional, Dict, Any, Tuple, Set
 
 from .models import (
@@ -18,6 +19,27 @@ from .models import (
     ElementType,
     TableMetadata
 )
+
+
+_YEAR_PATTERN = r'(?<!\d)((?:19|20)[0-9]{2})(?!\d)'
+_FILENAME_DATE_RE = re.compile(
+    _YEAR_PATTERN + r'\s*(?:'
+    r'[-._]\s*\d{1,2}\s*[-._]\s*\d{1,2}(?!\d)'
+    r'|年\s*\d{1,2}\s*月\s*\d{1,2}(?!\d)\s*[日号]?)'
+)
+_REPORT_YEAR_RE = re.compile(
+    _YEAR_PATTERN + r'\s*年?\s*(?:__\s*)?'
+    r'(?:年度报告|年报|半年度报告|半年报|(?:第?\s*[一二三四1-4]\s*)?(?:季度报告|季报))'
+)
+
+
+def fiscal_years_from_filename(filename: str) -> Tuple[Set[int], Set[int]]:
+    """分别返回报告标题中的年份，以及排除公告日期后的所有独立年份。"""
+    stem = os.path.splitext(os.path.basename(filename))[0]
+    stem = _FILENAME_DATE_RE.sub('|', stem)
+    title_years = {int(year) for year in _REPORT_YEAR_RE.findall(stem)}
+    all_years = {int(year) for year in re.findall(_YEAR_PATTERN, stem)}
+    return title_years, all_years
 
 
 class SmartChunker:
@@ -2056,11 +2078,14 @@ class ChineseFinancialChunker(SmartChunker):
         Args:
             display_name: 文件名（从 sources catalog 的 display_name 获取）
         """
-        import os
         metadata = {}
         
         if not display_name:
             return metadata
+
+        title_years, _ = fiscal_years_from_filename(display_name)
+        if len(title_years) == 1:
+            metadata['fiscal_year'] = next(iter(title_years))
         
         # 移除扩展名
         filename_no_ext = os.path.splitext(display_name)[0]
@@ -2070,7 +2095,7 @@ class ChineseFinancialChunker(SmartChunker):
         if len(parts) >= 5:
             # 格式: 日期__公司名称__股票代码__简称__年份__报告类型
             # 或: 公司名称__股票代码__简称__年份__报告类型
-            for i, part in enumerate(parts):
+            for part in parts:
                 # 查找公司名称（包含"公司"的部分）
                 if '公司' in part and 'company_name' not in metadata:
                     metadata['company_name'] = part
@@ -2078,11 +2103,6 @@ class ChineseFinancialChunker(SmartChunker):
                 # 查找股票代码（6位数字）
                 if re.match(r'^\d{6}$', part) and 'company_code' not in metadata:
                     metadata['company_code'] = part
-                
-                # 查找财务年度（YYYY年格式）
-                year_match = re.match(r'^(\d{4})年$', part)
-                if year_match and 'fiscal_year' not in metadata:
-                    metadata['fiscal_year'] = int(year_match.group(1))
                 
                 # 查找报告类型
                 if any(rt in part for rt in ['年度报告', '年报', '季度报告', '季报', '半年度报告', '半年报']):
