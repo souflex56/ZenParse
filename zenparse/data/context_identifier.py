@@ -20,6 +20,42 @@ from .accounting_domain import (
     COMMON_ACCOUNTING_ITEMS,
 )
 
+_PERIOD_PATTERNS = (
+    r'(\d{4})年度',
+    r'(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?',
+    r'第([一二三四])季度',
+    r'(\d{4})年?第([一二三四])季度',
+    r'(\d{4})[./\-](\d{1,2})[./\-](\d{1,2})',
+)
+
+
+def _period_from_column_label(cell: str) -> Optional[str]:
+    label = re.sub(r'\s+', '', cell)
+    for pattern in (*_PERIOD_PATTERNS, r'(\d{4})年'):
+        match = re.fullmatch(pattern, label)
+        if match:
+            return '-'.join(value for value in match.groups() if value)
+    return None
+
+
+def table_column_periods(group: TableGroup) -> List[str]:
+    """提取列标题中的期间，供保留整行的表格子块继承。"""
+    separate_header = getattr(group, 'headers', '')
+    lines = (separate_header or (group.table.content if group.table else '')).splitlines()
+    for index, line in enumerate(lines):
+        cells = re.split(r'\s*\|\s*|\t+| {2,}', line.strip().strip('|').strip())
+        if len(cells) < 2:
+            continue
+        if any(re.fullmatch(r'[+-]?\d[\d,]*(?:\.\d+)?%?', cell.strip('()（）')) for cell in cells):
+            break
+        periods = [_period_from_column_label(cell) for cell in cells]
+        # 缺少分隔线的文本表格也可能以数据行开头。
+        ruled_header = index + 1 < len(lines) and re.fullmatch(r'[\s|:-]*-[\s|:-]*', lines[index + 1])
+        if separate_header or ruled_header or all(periods) or cells[0] in ('项目', '科目', '会计科目', '指标', '期间'):
+            return sorted({period for period in periods if period})
+        break
+    return []
+
 
 class TableContextIdentifier:
     """表格上下文识别器基类"""
@@ -874,13 +910,7 @@ class ChineseFinancialContextIdentifier(TableContextIdentifier):
         self.accounting_items = BROAD_ACCOUNTING_CATEGORIES
         
         # 时间期间模式
-        self.period_patterns = [
-            r'(\d{4})年度',
-            r'(\d{4})年(\d{1,2})月',
-            r'第([一二三四])季度',
-            r'(\d{4})年?第([一二三四])季度',
-            r'(\d{4})[./\-](\d{1,2})[./\-](\d{1,2})'
-        ]
+        self.period_patterns = _PERIOD_PATTERNS
         
         # 货币单位模式
         self.currency_patterns = [
@@ -1150,7 +1180,7 @@ class ChineseFinancialContextIdentifier(TableContextIdentifier):
     
     def _extract_time_periods(self, group: TableGroup) -> List[str]:
         """提取时间期间"""
-        periods = []
+        periods = table_column_periods(group)
         
         # 检查所有相关内容
         check_contents = []

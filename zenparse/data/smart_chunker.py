@@ -10,6 +10,7 @@ import copy
 import os
 from typing import List, Optional, Dict, Any, Tuple, Set
 
+from .context_identifier import table_column_periods
 from .models import (
     DocumentElement, 
     TableGroup, 
@@ -21,25 +22,10 @@ from .models import (
 )
 
 
-_YEAR_PATTERN = r'(?<!\d)((?:19|20)[0-9]{2})(?!\d)'
-_FILENAME_DATE_RE = re.compile(
-    _YEAR_PATTERN + r'\s*(?:'
-    r'[-._]\s*\d{1,2}\s*[-._]\s*\d{1,2}(?!\d)'
-    r'|年\s*\d{1,2}\s*月\s*\d{1,2}(?!\d)\s*[日号]?)'
-)
-_REPORT_YEAR_RE = re.compile(
-    _YEAR_PATTERN + r'\s*年?\s*(?:__\s*)?'
-    r'(?:年度报告|年报|半年度报告|半年报|(?:第?\s*[一二三四1-4]\s*)?(?:季度报告|季报))'
-)
-
-
-def fiscal_years_from_filename(filename: str) -> Tuple[Set[int], Set[int]]:
-    """分别返回报告标题中的年份，以及排除公告日期后的所有独立年份。"""
-    stem = os.path.splitext(os.path.basename(filename))[0]
-    stem = _FILENAME_DATE_RE.sub('|', stem)
-    title_years = {int(year) for year in _REPORT_YEAR_RE.findall(stem)}
-    all_years = {int(year) for year in re.findall(_YEAR_PATTERN, stem)}
-    return title_years, all_years
+def validate_fiscal_year(year: Optional[int]) -> None:
+    """检查调用方提供的文档财年。None 表示未知。"""
+    if year is not None and (not isinstance(year, int) or not 1900 <= year <= 2099):
+        raise ValueError("fiscal_year 必须是 1900 到 2099 之间的整数")
 
 
 class SmartChunker:
@@ -105,9 +91,12 @@ class SmartChunker:
         elements: List[DocumentElement],
         table_groups: List[TableGroup],
         source_ref: Optional[str] = None,
-        display_name: Optional[str] = None
+        display_name: Optional[str] = None,
+        *,
+        fiscal_year: Optional[int] = None,
     ) -> Tuple[List[Chunk], List[Chunk]]:
         """创建父子分块"""
+        validate_fiscal_year(fiscal_year)
         # 保存源文件引用ID和显示名称（用于元数据提取）
         self.source_ref = source_ref
         self.display_name = display_name
@@ -153,6 +142,8 @@ class SmartChunker:
         
         # 6. 计算质量指标（信息密度、连贯性分数）
         self._calculate_quality_metrics(parent_chunks, child_chunks)
+        for chunk in parent_chunks + child_chunks:
+            chunk.metadata.fiscal_year = fiscal_year
         
         self.logger.info(f"分块完成: {len(parent_chunks)}个父块, "
                         f"{len(child_chunks)}个子块")
@@ -263,13 +254,6 @@ class SmartChunker:
         # 添加财报特定信息
         if group.accounting_items:
             metadata.industry = 'financial'
-        if group.time_periods:
-            # 尝试解析年份
-            for period in group.time_periods:
-                year_match = re.search(r'(\d{4})', period)
-                if year_match:
-                    metadata.fiscal_year = int(year_match.group(1))
-                    break
         
         # 添加表格上下文信息到元数据
         if group.title and group.title.content:
@@ -539,6 +523,7 @@ class SmartChunker:
         # 对表格内容进行智能分割
         if group.table and group.table.content:
             # 尝试按行分割表格
+            column_periods = table_column_periods(group)
             row_paths = self._get_row_paths(group)
             rows = group.table.content.split('\n')
             rows = self._annotate_table_lines(group, rows)
@@ -572,7 +557,7 @@ class SmartChunker:
                         column_count=0,  # 分割后难以确定列数
                         contains_financial_data=contains_financial,
                         accounting_items=financial_indicators[:5] if financial_indicators else [],
-                        time_periods=[],
+                        time_periods=column_periods.copy(),
                         numeric_summary={}
                     )
                     
@@ -629,7 +614,7 @@ class SmartChunker:
                     column_count=0,  # 分割后难以确定列数
                     contains_financial_data=contains_financial,
                     accounting_items=financial_indicators[:5] if financial_indicators else [],
-                    time_periods=[],
+                    time_periods=column_periods.copy(),
                     numeric_summary={}
                 )
                 
@@ -1662,9 +1647,12 @@ class ChineseFinancialChunker(SmartChunker):
         elements: List[DocumentElement],
         table_groups: List[TableGroup],
         source_ref: Optional[str] = None,
-        display_name: Optional[str] = None
+        display_name: Optional[str] = None,
+        *,
+        fiscal_year: Optional[int] = None,
     ) -> Tuple[List[Chunk], List[Chunk]]:
         """创建财报分块（重写）"""
+        validate_fiscal_year(fiscal_year)
         # 保存源文件引用ID和显示名称（用于元数据提取）
         self.source_ref = source_ref
         self.display_name = display_name
@@ -1715,7 +1703,7 @@ class ChineseFinancialChunker(SmartChunker):
         parent_chunks, child_chunks = self._fix_orphan_children(parent_chunks, child_chunks)
         
         # 5. 添加财报特定元数据
-        self._enrich_financial_metadata(parent_chunks, child_chunks)
+        self._enrich_financial_metadata(parent_chunks, child_chunks, fiscal_year)
 
         # 6. 构建章节层级（SECTION 节点作为结构父块）
         section_chunks, parent_chunks = self._build_section_hierarchy(parent_chunks)
@@ -1828,6 +1816,7 @@ class ChineseFinancialChunker(SmartChunker):
             return chunks
         
         # 按行分割
+        column_periods = table_column_periods(group)
         row_paths = self._get_row_paths(group)
         lines = content.split('\n')
         lines = self._annotate_table_lines(group, lines)
@@ -1863,7 +1852,7 @@ class ChineseFinancialChunker(SmartChunker):
                         column_count=0,
                         contains_financial_data=True,
                         accounting_items=financial_indicators[:5] if financial_indicators else [],
-                        time_periods=group.time_periods[:3] if hasattr(group, 'time_periods') and group.time_periods else [],
+                        time_periods=column_periods.copy(),
                         numeric_summary={}
                     )
                     
@@ -1923,7 +1912,7 @@ class ChineseFinancialChunker(SmartChunker):
                 column_count=0,
                 contains_financial_data=True,
                 accounting_items=financial_indicators[:5] if financial_indicators else [],
-                time_periods=group.time_periods[:3] if hasattr(group, 'time_periods') and group.time_periods else [],
+                time_periods=column_periods.copy(),
                 numeric_summary={}
             )
             
@@ -1975,11 +1964,12 @@ class ChineseFinancialChunker(SmartChunker):
             row_paths = self._get_row_paths(group)
             
             if period_count > 0:
+                column_periods = table_column_periods(group)
                 lines = content.split('\n')
                 lines = self._annotate_table_lines(group, lines)
                 lines_per_period = max(1, len(lines) // period_count)
                 
-                for i, period in enumerate(group.time_periods):
+                for i in range(period_count):
                     start_idx = i * lines_per_period
                     end_idx = start_idx + lines_per_period if i < period_count - 1 else len(lines)
                     
@@ -2000,7 +1990,7 @@ class ChineseFinancialChunker(SmartChunker):
                         column_count=0,  # 分割后难以确定列数
                         contains_financial_data=contains_financial,
                         accounting_items=financial_indicators[:5] if financial_indicators else [],
-                        time_periods=[],
+                        time_periods=column_periods.copy(),
                         numeric_summary={}
                     )
                     
@@ -2025,18 +2015,9 @@ class ChineseFinancialChunker(SmartChunker):
                         extraction_confidence=group.table.extraction_confidence if group.table else 0.95
                     )
                     
-                    # 添加时间期间信息
-                    chunk.metadata.fiscal_year = self._extract_year_from_period(period)
                     chunks.append(chunk)
         
         return chunks if chunks else self._create_table_child_chunks(group, parent_id)
-    
-    def _extract_year_from_period(self, period: str) -> Optional[int]:
-        """从期间字符串提取年份"""
-        year_match = re.search(r'(\d{4})', period)
-        if year_match:
-            return int(year_match.group(1))
-        return None
     
     def _process_section(
         self,
@@ -2083,10 +2064,6 @@ class ChineseFinancialChunker(SmartChunker):
         if not display_name:
             return metadata
 
-        title_years, _ = fiscal_years_from_filename(display_name)
-        if len(title_years) == 1:
-            metadata['fiscal_year'] = next(iter(title_years))
-        
         # 移除扩展名
         filename_no_ext = os.path.splitext(display_name)[0]
         
@@ -2118,7 +2095,8 @@ class ChineseFinancialChunker(SmartChunker):
     def _enrich_financial_metadata(
         self,
         parent_chunks: List[Chunk],
-        child_chunks: List[Chunk]
+        child_chunks: List[Chunk],
+        fiscal_year: Optional[int],
     ):
         """增强财报元数据"""
         all_chunks = parent_chunks + child_chunks
@@ -2155,20 +2133,7 @@ class ChineseFinancialChunker(SmartChunker):
                             chunk.metadata.company_code = code
                             break
             
-            # 3. 财务年度：优先使用文件名中的年份
-            if filename_metadata.get('fiscal_year'):
-                chunk.metadata.fiscal_year = filename_metadata['fiscal_year']
-            elif not chunk.metadata.fiscal_year:
-                # 仅当文件名没有时，才从内容提取
-                # 改进：优先匹配"XXXX年度报告"或"XXXX年年度"格式
-                year_report_match = re.search(r'(\d{4})\s*年[度]?\s*(?:年度)?报告', chunk.content)
-                if year_report_match:
-                    chunk.metadata.fiscal_year = int(year_report_match.group(1))
-                else:
-                    # 后备：匹配任意年份（但可能不准确）
-                    year_match = re.search(r'(\d{4})年', chunk.content)
-                    if year_match:
-                        chunk.metadata.fiscal_year = int(year_match.group(1))
+            chunk.metadata.fiscal_year = fiscal_year
             
             # 4. 报告类型：优先使用文件名中的类型，避免使用章节名称（如资产负债表）
             if filename_metadata.get('report_type'):

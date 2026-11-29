@@ -4,7 +4,8 @@
 保持原有 core/data 目录结构，实现零代码修改的迁移体验。
 """
 
-from typing import Dict, List, Tuple, Union
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple, Union
 import os
 import re
 import yaml
@@ -13,7 +14,7 @@ from .core.logger import get_logger
 from .core.exceptions import ZenParseError
 from .data.pdf_parser import ChineseFinancialPDFParser
 from .data.context_identifier import ChineseFinancialContextIdentifier
-from .data.smart_chunker import ChineseFinancialChunker, fiscal_years_from_filename
+from .data.smart_chunker import ChineseFinancialChunker, validate_fiscal_year
 from .data.models import ParentChunk, ChildChunk, TableGroup
 from .data.standards_detector import StandardsDetector
 
@@ -30,6 +31,14 @@ PAGE_MARKER_RE = re.compile(
     re.IGNORECASE | re.VERBOSE,
 )
 NUMERIC_LINE_RE = re.compile(r"^[\d\s/.-]{1,15}$")
+
+# [公告日期__]公司__股票代码__简称__报告年份__报告类型
+CATALOG_REPORT_NAME_RE = re.compile(
+    r"(?:[0-9]{4}-[0-9]{2}-[0-9]{2}__)?"
+    r"[^_]+__[0-9]{6}__[^_]+__"
+    r"(?P<year>(?:19|20)[0-9]{2})年__"
+    r"(?:年度报告|年报|半年度报告|半年报|(?:第?[一二三四1-4])?(?:季度报告|季报))"
+)
 
 
 def _strip_page_markers(text: str) -> str:
@@ -54,6 +63,13 @@ class ZenPipeline:
     def __init__(self, config: Union[str, Dict] = "config.yaml"):
         self.logger = get_logger("ZenPipeline")
         self.config = self._load_config(config)
+        config_dir = Path(config).resolve().parent if isinstance(config, str) else Path.cwd()
+        trusted_dirs = self.config.get("trusted_report_dirs", [])
+        if not isinstance(trusted_dirs, list) or any(
+            not isinstance(path, (str, Path)) or not str(path).strip() for path in trusted_dirs
+        ):
+            raise ValueError("trusted_report_dirs 必须是目录路径列表")
+        self.trusted_report_dirs = tuple((config_dir / path).resolve() for path in trusted_dirs)
 
         parser_config = self._component_config("pdf_parsing")
         context_config = self._component_config("context")
@@ -95,32 +111,26 @@ class ZenPipeline:
 
         return dict(self.config)
 
-    def _infer_fiscal_year(
+    def _catalog_fiscal_year(self, pdf_path: str) -> Optional[int]:
+        path = Path(pdf_path).resolve()
+        if path.suffix.lower() != ".pdf" or not any(root in path.parents for root in self.trusted_report_dirs):
+            return None
+        match = CATALOG_REPORT_NAME_RE.fullmatch(path.stem)
+        return int(match["year"]) if match else None
+
+    def process(
         self,
-        parent_chunks: List[ParentChunk],
-        child_chunks: List[ChildChunk],
         pdf_path: str,
-    ) -> Union[int, None]:
-        """优先采用报告标题年份，其次使用一致的分块年份，最后尝试文件名兜底。"""
-        title_years, filename_years = fiscal_years_from_filename(pdf_path)
-        if title_years:
-            return next(iter(title_years)) if len(title_years) == 1 else None
-
-        chunk_years = set()
-        for chunk in parent_chunks + child_chunks:
-            year = getattr(getattr(chunk, "metadata", None), "fiscal_year", None)
-            if isinstance(year, str) and re.fullmatch(r"[0-9]{4}", year):
-                year = int(year)
-            if isinstance(year, int) and 1900 <= year <= 2099:
-                chunk_years.add(year)
-
-        candidates = chunk_years or filename_years
-        return next(iter(candidates)) if len(candidates) == 1 else None
-
-    def process(self, pdf_path: str, source_ref: str = None) -> Tuple[List[ParentChunk], List[ChildChunk], List[TableGroup]]:
-        """处理单个 PDF，返回父子分块与表格组"""
+        source_ref: Optional[str] = None,
+        *,
+        fiscal_year: Optional[int] = None,
+    ) -> Tuple[List[ParentChunk], List[ChildChunk], List[TableGroup]]:
+        """处理单个 PDF。可用 fiscal_year 指定上游已核验的报告财年。"""
         if not os.path.exists(pdf_path):
             raise FileNotFoundError(f"文件不存在: {pdf_path}")
+        validate_fiscal_year(fiscal_year)
+        if fiscal_year is None:
+            fiscal_year = self._catalog_fiscal_year(pdf_path)
 
         self.logger.info(f"Step 1: 解析 PDF - {pdf_path}")
         # 传递 source_ref 给 parser (如果 parser 需要记录 source_ref 到 Element)
@@ -144,11 +154,11 @@ class ZenPipeline:
             elements=elements, 
             table_groups=table_groups, 
             source_ref=source_ref,
-            display_name=display_name
+            display_name=display_name,
+            fiscal_year=fiscal_year,
         )
 
         # 准则判定（不改变返回结构，将结果保存在实例属性中）
-        fiscal_year = self._infer_fiscal_year(parent_chunks, child_chunks, pdf_path)
         self.last_standards_profile = self.standards_detector.detect(elements, fiscal_year)
 
         return parent_chunks, child_chunks, table_groups

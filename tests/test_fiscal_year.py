@@ -1,106 +1,126 @@
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pytest
 
-from zenparse.data.models import Chunk, ChunkMetadata, ChunkType, DocumentElement, StandardFlag
+from zenparse.data.models import ChunkType, DocumentElement, ElementType, StandardFlag
 from zenparse.pipeline import ZenPipeline
 
 
-@pytest.fixture
-def pipeline(monkeypatch):
-    # Keep the real chunker, context identifier and standards detector.
-    monkeypatch.setattr("zenparse.pipeline.ChineseFinancialPDFParser", Mock())
-    return ZenPipeline({})
+CATALOG_NAME = "2021-03-23__示例股份有限公司__603590__示例__2020年__年度报告.pdf"
 
 
-def chunk(year):
-    return Chunk(metadata=ChunkMetadata(fiscal_year=year))
+@pytest.fixture(autouse=True)
+def parser(monkeypatch):
+    # Exercise the real context identifier, chunker and standards detector.
+    parser = Mock()
+    parser.parse.return_value = [
+        DocumentElement(element_type=ElementType.TITLE, content="2021 年年度报告"),
+        DocumentElement(content=(
+            "第一节 经营情况\n"
+            "公司于2021年发布报告。本公司将于2021年1月1日起执行新租赁准则。"
+            "报告期内，公司营业收入和利润均有所增长，生产经营和项目支出情况详见本节。"
+        ), page_number=2, fiscal_period="2021年"),
+    ]
+    monkeypatch.setattr("zenparse.pipeline.ChineseFinancialPDFParser", Mock(return_value=parser))
+    return parser
 
 
-@pytest.mark.parametrize(("filename", "expected"), [
-    ("2020-01-21__公司__2019年__年度报告.pdf", 2019),
-    ("2020-01-21__公司__2019年年度报告.pdf", 2019),
-    ("2019年度报告.pdf", 2019),
-    ("2020年__2019年度报告.pdf", 2019),
-    ("2021年第一季度报告.pdf", 2021),
-    ("2020年半年度报告.pdf", 2020),
-    ("公司__1998年__半年报.pdf", 1998),
-    ("公司2020年三季报.pdf", 2020),
-])
-def test_title_year_overrides_conflicting_chunks(pipeline, filename, expected):
-    assert pipeline._infer_fiscal_year([chunk(2018)], [chunk(2017)], filename) == expected
-
-
-@pytest.mark.parametrize(("filename", "expected"), [
-    ("report_2020.pdf", 2020),
-    ("2020-01-21__财报_2019.pdf", 2019),
-    ("2020-01-21.pdf", None),
-    ("2020.01.21.pdf", None),
-    ("2020年1月21日.pdf", None),
-    ("20200121.pdf", None),
-    ("代码_120197.pdf", None),
-    ("财报_2019_2020.pdf", None),
-    ("2020年__2019年__财报.pdf", None),
-    ("2019年度报告__2020年度报告.pdf", None),
-])
-def test_filename_without_chunk_evidence(pipeline, filename, expected):
-    assert pipeline._infer_fiscal_year([], [], filename) == expected
-
-
-@pytest.mark.parametrize(("parent_year", "child_year", "expected"), [
-    ("2019", 2019, 2019),
-    (2019, 2020, None),
-    (2020, 2019, None),
-    (1900, None, 1900),
-    (None, "2099", 2099),
-])
-def test_chunk_consensus_precedes_unlabeled_filename(pipeline, parent_year, child_year, expected):
-    assert pipeline._infer_fiscal_year(
-        [chunk(parent_year)], [chunk(child_year)], "report_2022.pdf"
-    ) == expected
-
-
-@pytest.mark.parametrize("invalid", [True, 2018.8, "17", 1899, 2100, "unknown"])
-def test_invalid_chunk_year_allows_filename_fallback(pipeline, invalid):
-    assert pipeline._infer_fiscal_year([chunk(invalid)], [], "report_2020.pdf") == 2020
-
-
-def test_conflicting_titles_override_chunk_consensus(pipeline):
-    assert pipeline._infer_fiscal_year(
-        [chunk(2019)], [chunk(2019)], "2019年度报告__2020年度报告.pdf"
-    ) is None
-
-
-@pytest.mark.parametrize(("filename", "expected"), [
-    ("公司2019年年度报告.pdf", [2019, 2019]),
-    ("report_2020.pdf", [2018, None]),
-])
-def test_only_title_evidence_updates_chunks(pipeline, filename, expected):
-    parent, child = chunk(2018), chunk(None)
-    pipeline.chunker.display_name = filename
-    pipeline.chunker._enrich_financial_metadata([parent], [child])
-    assert [parent.metadata.fiscal_year, child.metadata.fiscal_year] == expected
-    assert parent.metadata.company_name is None
-    assert parent.metadata.report_type is None
-
-
-def test_process_passes_title_year_to_all_chunks_and_detector(pipeline, tmp_path):
-    path = tmp_path / "2021-03-23__公司__2020年年度报告.pdf"
+def process_report(pipeline, path, **kwargs):
     path.touch()
-    elements = [DocumentElement(content=(
-        "第一节 经营情况\n"
-        "公司于2021年发布报告。报告期内，公司经营活动持续开展，"
-        "营业收入和利润均有所增长，生产经营和项目支出情况详见本节。"
-    ))]
-    pipeline.parser.parse.return_value = elements
     detector = pipeline.standards_detector
-    detector.detect = Mock(wraps=detector.detect)
+    with patch.object(detector, "detect", wraps=detector.detect) as detect:
+        parents, children, groups = pipeline.process(str(path), **kwargs)
+    detect.assert_called_once()
+    year = detect.call_args.args[1]
+    assert parents and children
+    assert {c.metadata.fiscal_year for c in parents + children} == {year}
+    return year, parents, children, groups
 
-    parents, children, _ = pipeline.process(str(path))
 
+@pytest.mark.parametrize(("filename", "expected"), [
+    (CATALOG_NAME, 2020),
+    ("示例股份有限公司__603590__示例__1998年__半年度报告.pdf", 1998),
+    ("2021-04-15__示例股份有限公司__603590__示例__2021年__第一季度报告.pdf", 2021),
+    ("report_2020.pdf", None),
+    ("2021-03-23.pdf", None),
+    ("2020年年度报告.pdf", None),
+    ("2021-03-23__公司__2020年__年度报告.pdf", None),
+    ("示例股份有限公司__12345__示例__2020年__年度报告.pdf", None),
+    ("示例股份有限公司__603590__示例__2019年__2020年__年度报告.pdf", None),
+])
+def test_only_catalog_names_in_registered_source_supply_year(tmp_path, filename, expected):
+    pipeline = ZenPipeline({"trusted_report_dirs": [str(tmp_path)]})
+    year, _, _, _ = process_report(pipeline, tmp_path / filename)
+    assert year == expected
+
+
+def test_source_directory_and_filename_are_both_required(tmp_path):
+    registered = tmp_path / "reports"
+    unregistered = tmp_path / "reports-other"
+    registered.mkdir()
+    unregistered.mkdir()
+    pipeline = ZenPipeline({"trusted_report_dirs": [str(registered)]})
+
+    assert process_report(pipeline, registered / CATALOG_NAME)[0] == 2020
+    assert process_report(pipeline, unregistered / CATALOG_NAME)[0] is None
+    assert process_report(pipeline, unregistered / CATALOG_NAME, fiscal_year=2018)[0] == 2018
+    assert process_report(ZenPipeline({}), registered / CATALOG_NAME)[0] is None
+
+
+def test_yaml_source_directory_is_relative_to_config(tmp_path, monkeypatch):
+    settings = tmp_path / "settings"
+    reports = settings / "reports"
+    reports.mkdir(parents=True)
+    config = settings / "pipeline.yaml"
+    config.write_text("trusted_report_dirs: [reports]\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    assert process_report(ZenPipeline(str(config)), reports / CATALOG_NAME)[0] == 2020
+
+
+@pytest.mark.parametrize("explicit_year", [1900, 2021, 2099])
+def test_verified_year_overrides_filename_and_stays_local_to_document(tmp_path, explicit_year):
+    pipeline = ZenPipeline({"trusted_report_dirs": [str(tmp_path)]})
+    year, parents, _, _ = process_report(pipeline, tmp_path / CATALOG_NAME, fiscal_year=explicit_year)
+    assert year == explicit_year
     assert any(c.chunk_type == ChunkType.SECTION for c in parents)
-    assert any(c.chunk_type != ChunkType.SECTION for c in parents)
-    assert children
-    assert {c.metadata.fiscal_year for c in parents + children} == {2020}
-    detector.detect.assert_called_once_with(elements, 2020)
-    assert pipeline.last_standards_profile.lease == StandardFlag.OLD
+
+    year, _, _, _ = process_report(pipeline, tmp_path / "report_2020.pdf")
+    assert year is None
+    assert pipeline.last_standards_profile.lease == StandardFlag.UNKNOWN
+
+
+@pytest.mark.parametrize("invalid", [True, "2020", 2018.8, 1899, 2100])
+def test_invalid_verified_year_is_rejected(tmp_path, invalid):
+    path = tmp_path / CATALOG_NAME
+    path.touch()
+    pipeline = ZenPipeline({"trusted_report_dirs": [str(tmp_path)]})
+    with pytest.raises(ValueError):
+        pipeline.process(str(path), fiscal_year=invalid)
+
+
+@pytest.mark.parametrize(("filename", "expected_year", "lease"), [
+    (CATALOG_NAME, 2020, StandardFlag.OLD),
+    ("report_2020.pdf", None, StandardFlag.UNKNOWN),
+])
+def test_table_period_does_not_supply_document_year(tmp_path, parser, filename, expected_year, lease):
+    parser.parse.return_value.insert(1, DocumentElement(
+        element_type=ElementType.TABLE, page_number=2,
+        content="项目 | 2021年度\n货币资金 | 280.00\n应付账款 | 110.00",
+    ))
+    pipeline = ZenPipeline({"trusted_report_dirs": [str(tmp_path)], "chunking": {"min_chunk_size": 1}})
+    year, parents, _, groups = process_report(pipeline, tmp_path / filename)
+    assert year == expected_year
+    assert pipeline.last_standards_profile.lease == lease
+    assert len(groups) == 1 and groups[0].time_periods == ["2021"]
+    assert any(c.is_table and c.table_metadata.time_periods == ["2021"] for c in parents)
+
+
+def test_standalone_chunker_uses_only_supplied_year(parser):
+    chunker = ZenPipeline({}).chunker
+    for year in (2020, None):
+        parents, children = chunker.create_chunks(
+            parser.parse.return_value, [], display_name=CATALOG_NAME, fiscal_year=year
+        )
+        assert parents and children
+        assert {c.metadata.fiscal_year for c in parents + children} == {year}

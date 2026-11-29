@@ -1,3 +1,7 @@
+# 这些来源目录使用 [公告日期__]公司__股票代码__简称__财年__报告类型.pdf 命名。
+trusted_report_dirs:
+  - input/pdfs
+
 pdf_parsing:
   # 解析策略：
   # - auto        自动选择最合适的解析引擎（默认优先使用 pdfplumber，必要时回退到其他引擎）

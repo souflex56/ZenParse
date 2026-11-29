@@ -181,7 +181,7 @@ class TableMetadata(BaseModel):
     column_count: int = 0
     contains_financial_data: bool = False
     accounting_items: List[str] = field(default_factory=list)
-    time_periods: List[str] = field(default_factory=list)
+    time_periods: List[str] = field(default_factory=list)  # 表格数据期间，可含多个比较期
     bbox_estimated: bool = False  # bbox 是否为估算值
 
 
@@ -195,7 +195,7 @@ class ChunkMetadata(BaseModel):
     
     # 财报元数据
     report_type: Optional[str] = None      # 年报、季报等
-    fiscal_year: Optional[int] = None      # 财年
+    fiscal_year: Optional[int] = None      # 整份报告的财年，来源未知时为空
     fiscal_quarter: Optional[int] = None   # 季度
     company_code: Optional[str] = None     # 公司代码
     company_name: Optional[str] = None     # 公司名称

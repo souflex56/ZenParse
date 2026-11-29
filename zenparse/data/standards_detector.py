@@ -87,18 +87,25 @@ class StandardsDetector:
         )
 
         # 层 1：显式披露（最高优先级）
-        patterns = [
-            (r"(已|将|自.*?起)?执行.*?新?收入准则", "revenue"),
-            (r"(已|将|自.*?起)?执行.*?新?金融工具.*?准则", "financial_instruments"),
-            (r"(已|将|自.*?起)?执行.*?新?租赁准则", "lease"),
-            (r"自(\d{4})年1月1日起.*执行.*第14号", "revenue"),
-            (r"自(\d{4})年1月1日起.*执行.*第22号", "financial_instruments"),
-            (r"自(\d{4})年1月1日起.*执行.*第21号", "lease"),
+        # 生效日期、执行动作和准则名称必须属于同一项披露。
+        effective_date = (
+            r"(?:自|于)\s*(?P<year>\d{4})\s*年"
+            r"(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)?\s*起"
+        )
+        to_verb = r"\s*[,，]?(?:(?!执行)[^，,。；;！？!?\n])*?"
+        to_name = r"(?:(?!执行)[^。；;！？!?\n])*?"
+        standards = [
+            ("revenue", "收入准则", 14),
+            ("financial_instruments", rf"金融工具{to_name}准则", 22),
+            ("lease", "租赁准则", 21),
         ]
 
         explicit_hits = set()
-        for pat, field in patterns:
-            m = re.search(pat, header_text)
+        for field, name, number in standards:
+            dated = rf"{effective_date}{to_verb}执行{to_name}(?:{name}|第\s*{number}\s*号)"
+            m = re.search(dated, header_text)
+            if m is None:
+                m = re.search(rf"执行{to_name}{name}", header_text)
             if not m:
                 continue
             ctx = header_text[max(0, m.start() - 20): m.end() + 20]
@@ -107,11 +114,8 @@ class StandardsDetector:
                 setattr(profile, field, StandardFlag.OLD)
             else:
                 # 如果带年份，结合 fiscal_year 判断是否已生效
-                if m.groups() and m.group(1) and m.group(1).isdigit():
-                    start_year = int(m.group(1))
-                    flag = StandardFlag.NEW if year >= start_year else StandardFlag.OLD
-                else:
-                    flag = StandardFlag.NEW
+                start_year = m.groupdict().get("year")
+                flag = StandardFlag.OLD if start_year and year < int(start_year) else StandardFlag.NEW
                 setattr(profile, field, flag)
             explicit_hits.add(field)
 

@@ -32,9 +32,9 @@ ZenParse 是一个专门面向 **中文上市公司财报 PDF** 的预处理工�
   - 支持从 HuggingFace 自动下载 DocLayout‑YOLO 模型，首次运行自动完成配置；详细配置说明和选型建议见 [`docs/strategy_and_models.md`](docs/strategy_and_models.md)
 
 - **报告财年识别**
-  - 从文件名中的年报、半年报或季报标题识别财年。例如，`2021-03-23__公司__2020年年度报告.pdf` 的财年为 2020。父块、子块和章节块的 `metadata.fiscal_year` 以及会计准则判定均使用该年份。
-  - 文件名未明确标注报告财年时，优先采用分块中一致的有效年份。若分块也缺少有效年份，则排除文件名中的完整公告日期，取剩余的唯一年份，如 `report_2020.pdf` 中的 2020。
-  - 标题标注了多个不同财年，或依靠分块推断时出现年份冲突，报告财年均保留为未知。
+  - 有已核验的报告财年时，用 `pipeline.process(pdf_path, fiscal_year=2020)` 逐份传入。该年份优先用于父块、子块、章节块及会计准则判定。
+  - 省略财年时，仅从 `trusted_report_dirs` 下符合约定的文件名取值。例如，`2021-03-23__北京康辰药业股份有限公司__603590__康辰药业__2020年__年度报告.pdf` 取 2020。公告日期前缀可省略，报告类型支持年报、半年报及季报。仓库配置登记了 `input/pdfs`；添加其他目录前应确认其使用同一命名规则。相对目录以 YAML 文件所在目录为基准，直接传配置字典时以当前工作目录为基准。
+  - 普通文件名如 `report_2020.pdf`、仅含公告日期的文件名及来源未登记的文件，均保留未知财年，三个准则返回 `UNKNOWN`。表格数据期间记录在 `table_metadata.time_periods`；PDF 封面、正文及表格期间均不参与文档财年判定。
 
 - **财报语义增强与准则适配（含 Standards Adapter，可选）**
   - 在分块和表格上自动标注会计科目、时间期间、是否为财务数据等信息
@@ -326,7 +326,7 @@ from zenparse import ZenPipeline
 
 pipeline = ZenPipeline("config.yaml")
 parents, children, table_groups = pipeline.process(
-    "input/pdfs/2020-01-21__某公司__年度报告.pdf"
+    "input/pdfs/2020-01-21__江苏安靠智能输电工程科技股份有限公司__300617__安靠智电__2019年__年度报告.pdf"
 )
 
 print(len(parents), len(children), len(table_groups))
