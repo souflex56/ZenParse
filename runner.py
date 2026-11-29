@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import uuid
 from datetime import datetime
 
@@ -225,7 +226,10 @@ def process_batch(
     file_list_path: str = None,
     file_names: str = None,
     search_dirs: Optional[List[str]] = None,
-) -> None:
+    financial_backend: Optional[str] = None,
+    mineru_cache: Optional[str] = None,
+    mineru_executable: str = "mineru-kit",
+) -> bool:
     """处理给定输入及其辅助列表
     
     Args:
@@ -311,14 +315,32 @@ def process_batch(
 
     if not unique_files:
         logger.error("没有可处理的文件")
-        return
+        return False
 
     total = len(unique_files)
+    success = True
     logger.info(f"开始处理 {total} 个文件")
 
     for i, pdf_path in enumerate(unique_files, 1):
         file_name = os.path.basename(pdf_path)
         base_name = os.path.splitext(file_name)[0]
+
+        if financial_backend:
+            suffix = datetime.now().strftime("_%Y%m%d_%H%M%S") if use_timestamp else ""
+            try:
+                result = pipeline.process_report(pdf_path, backend=financial_backend,
+                                                 cache_dir=mineru_cache, executable=mineru_executable)
+                # Separate filings that share a display name, including across CLI runs.
+                stem = base_name.encode("utf-8")[:140].decode("utf-8", errors="ignore")
+                digest = result["report"]["doc_id"]
+                result["sources"][digest]["relative_path"] = os.path.relpath(pdf_path, output_dir)
+                path = os.path.join(output_dir, f"{stem}_{digest}_financial_{financial_backend}{suffix}.json")
+                write_report(path, result)
+                logger.info(f"已写入财务事实及证据: {path}")
+            except Exception as exc:
+                logger.error(f"财报解析失败 {file_name}: {exc}", exc_info=True)
+                success = False
+            continue
         
         # 生成 source_ref ID 和 相对路径
         source_ref = f"src-{uuid.uuid4().hex[:8]}"
@@ -414,8 +436,25 @@ def process_batch(
 
         except ZenParseError as zpe:
             logger.error(f"[{i}/{total}] 业务异常: {file_name} - {zpe}")
+            success = False
         except Exception as exc:
             logger.error(f"[{i}/{total}] 未知错误: {file_name} - {exc}", exc_info=True)
+            success = False
+    return success
+
+
+def write_report(path, report):
+    """Publish only complete report JSON, including when a rerun fails."""
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(path),
+                                     delete=False) as stream:
+        tmp_path = stream.name
+        try:
+            json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
+            stream.close()
+            os.replace(tmp_path, path)
+        finally:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
 
 
 def main():
@@ -444,6 +483,10 @@ def main():
     )
     parser.add_argument("--output", "-o", default="output", help="输出 JSON 目录")
     parser.add_argument("--config", "-c", default="config.yaml", help="配置文件路径")
+    parser.add_argument("--financial-report", choices=("mineru", "pdfplumber"),
+                        help="导出带来源的财务事实与核验，选择解析后端")
+    parser.add_argument("--mineru-cache", help="已验证的 Middle JSON 缓存目录")
+    parser.add_argument("--mineru-executable", default="mineru-kit", help="隔离环境中的 mineru-kit 路径")
     parser.add_argument("--timestamp", "-t", action="store_true", 
                        help="在输出文件名中添加时间戳后缀（避免覆盖现有文件）")
     parser.add_argument("--file-list", "-l", 
@@ -477,7 +520,7 @@ def main():
 
     try:
         pipeline = ZenPipeline(args.config)
-        process_batch(
+        success = process_batch(
             pipeline, 
             input_paths, 
             args.output, 
@@ -485,7 +528,12 @@ def main():
             file_list_path=args.file_list,
             file_names=args.files,
             search_dirs=search_dirs,
+            financial_backend=args.financial_report,
+            mineru_cache=args.mineru_cache,
+            mineru_executable=args.mineru_executable,
         )
+        if not success:
+            sys.exit(1)
     except Exception as exc:
         logger.critical(f"程序启动失败: {exc}")
         sys.exit(1)

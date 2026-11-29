@@ -1,0 +1,85 @@
+{
+  "split": "blind",
+  "documents": [
+    {
+      "doc_id": "000651_2024",
+      "issuer": "000651",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-28__珠海格力电器股份有限公司__000651__格力电器__2024年__年度报告.pdf",
+      "pdf_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223330631.PDF"
+    },
+    {
+      "doc_id": "002415_2024",
+      "issuer": "002415",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-19__杭州海康威视数字技术股份有限公司__002415__海康威视__2024年__年度报告.pdf",
+      "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223153152.PDF"
+    },
+    {
+      "doc_id": "000538_2024",
+      "issuer": "000538",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-01__云南白药集团股份有限公司__000538__云南白药__2024年__年度报告.pdf",
+      "pdf_sha256": "4da5f0ce1c6dfa8490885c196827e40ee8cdd468ef40f73c3d2b75d265147d3e",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222975584.PDF"
+    },
+    {
+      "doc_id": "600366_2024",
+      "issuer": "600366",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-30__宁波韵升股份有限公司__600366__宁波韵升__2024年__年度报告.pdf",
+      "pdf_sha256": "f2a8a37c133117533db5a68607d315004f5e765b0ef591db6c27449c15c37a2b",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223413014.PDF"
+    },
+    {
+      "doc_id": "600600_2024",
+      "issuer": "600600",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-03-31__青岛啤酒股份有限公司__600600__青岛啤酒__2024年__年度报告.pdf",
+      "pdf_sha256": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-31/1222962014.PDF"
+    },
+    {
+      "doc_id": "600332_2024",
+      "issuer": "600332",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-03-14__广州白云山医药集团股份有限公司__600332__白云山__2024年__年度报告.pdf",
+      "pdf_sha256": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-14/1222789516.PDF"
+    },
+    {
+      "doc_id": "601766_2024",
+      "issuer": "601766",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-03-29__中国中车股份有限公司__601766__中国中车__2024年__年度报告.pdf",
+      "pdf_sha256": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222949477.PDF"
+    },
+    {
+      "doc_id": "600066_2024",
+      "issuer": "600066",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-01__宇通客车股份有限公司__600066__宇通客车__2024年__年度报告.pdf",
+      "pdf_sha256": "5edfe6e4ac095d6c28e17903cc87e284b5d8f75ba3be3f4515a0fbb92f5bc023",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222974533.PDF"
+    },
+    {
+      "doc_id": "002372_2024",
+      "issuer": "002372",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-16__浙江伟星新型建材股份有限公司__002372__伟星新材__2024年__年度报告.pdf",
+      "pdf_sha256": "ee6e08b632dc45b5090ab7da30d6fedb1b7f2b14fdfc6e489c094adfae87e981",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-16/1223102793.PDF"
+    },
+    {
+      "doc_id": "001387_2024",
+      "issuer": "001387",
+      "year": 2024,
+      "pdf": "input/pdfs_raw/holdout-2024/2025-04-25__合肥雪祺电气股份有限公司__001387__雪祺电气__2024年__年度报告.pdf",
+      "pdf_sha256": "ebe7449861331dd62b5a523e53965d3fe51ddf55d1350baa7ab501b1240108f1",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223283176.PDF"
+    }
+  ]
+}

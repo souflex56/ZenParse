@@ -1,6 +1,7 @@
 # Ignore ReferenceOnly folder
 ReferenceOnly/
 input/pdfs_raw/
+.cache/
 
 # Python
 __pycache__/
@@ -47,13 +48,3 @@ Thumbs.db
 
 # Output files (optional - uncomment if you want to ignore output folder)
 # output/
-
-
-
-
-
-
-
-
-
-

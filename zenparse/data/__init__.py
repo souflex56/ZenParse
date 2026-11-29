@@ -4,7 +4,6 @@ ZenParse 数据处理模块
 专注于 PDF -> 元素 -> 分块 的独立流水线。
 """
 
-from .pdf_parser import SmartPDFParser, ChineseFinancialPDFParser
 from .smart_chunker import SmartChunker, ChineseFinancialChunker
 from .context_identifier import TableContextIdentifier, ChineseFinancialContextIdentifier
 from .models import (
@@ -52,3 +51,10 @@ __all__ = [
     "calculate_chinese_ratio",
     "clean_text",
 ]
+
+
+def __getattr__(name):
+    if name in ("SmartPDFParser", "ChineseFinancialPDFParser"):
+        from . import pdf_parser
+        return getattr(pdf_parser, name)
+    raise AttributeError(name)

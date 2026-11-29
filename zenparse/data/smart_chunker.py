@@ -8,6 +8,7 @@ import re
 import logging
 import copy
 import os
+from dataclasses import replace
 from typing import List, Optional, Dict, Any, Tuple, Set
 
 from .context_identifier import table_column_periods
@@ -20,6 +21,27 @@ from .models import (
     ElementType,
     TableMetadata
 )
+
+
+_YEAR_PATTERN = r'(?<!\d)((?:19|20)[0-9]{2})(?!\d)'
+_FILENAME_DATE_RE = re.compile(
+    _YEAR_PATTERN + r'\s*(?:'
+    r'[-._]\s*\d{1,2}\s*[-._]\s*\d{1,2}(?!\d)'
+    r'|年\s*\d{1,2}\s*月\s*\d{1,2}(?!\d)\s*[日号]?)'
+)
+_REPORT_YEAR_RE = re.compile(
+    _YEAR_PATTERN + r'\s*年?\s*(?:__\s*)?'
+    r'(?:年度报告|年报|半年度报告|半年报|(?:第?\s*[一二三四1-4]\s*)?(?:季度报告|季报))'
+)
+
+
+def fiscal_years_from_filename(filename: str) -> Tuple[Set[int], Set[int]]:
+    """分别返回报告标题中的年份，以及排除公告日期后的所有独立年份。"""
+    stem = os.path.splitext(os.path.basename(filename))[0]
+    stem = _FILENAME_DATE_RE.sub('|', stem)
+    title_years = {int(year) for year in _REPORT_YEAR_RE.findall(stem)}
+    all_years = {int(year) for year in re.findall(_YEAR_PATTERN, stem)}
+    return title_years, all_years
 
 
 def validate_fiscal_year(year: Optional[int]) -> None:
@@ -1221,7 +1243,7 @@ class SmartChunker:
         
         for chunk in chunks:
             # SECTION 块仅作为结构节点，跳过长度/质量过滤
-            if chunk.chunk_type == ChunkType.SECTION:
+            if chunk.chunk_type == ChunkType.SECTION or (chunk.table_metadata and chunk.table_metadata.fact_ids):
                 filtered.append(chunk)
                 continue
 
@@ -1662,10 +1684,18 @@ class ChineseFinancialChunker(SmartChunker):
         parent_chunks = []
         child_chunks = []
         
+        # Source-bound grids retain column headers and evidence for every physical row.
+        observed_tables = [g for g in table_groups if g.table.metadata.get('financial_facts')]
+        observed_ids = {g.group_id for g in observed_tables}
+        for group in observed_tables:
+            parent, children = self._chunk_observed_grid(group)
+            parent_chunks.append(parent)
+            child_chunks.extend(children)
+
         # 1. 优先处理重要财务报表
         important_tables = [
             g for g in table_groups 
-            if g.table_type.value in ['balance_sheet', 'income_statement', 'cash_flow']
+            if g.group_id not in observed_ids and g.table_type.value in ['balance_sheet', 'income_statement', 'cash_flow']
         ]
         
         if important_tables:
@@ -1676,7 +1706,7 @@ class ChineseFinancialChunker(SmartChunker):
         # 2. 处理其他表格
         other_tables = [
             g for g in table_groups 
-            if g not in important_tables
+            if g.group_id not in observed_ids and g not in important_tables
         ]
         
         if other_tables:
@@ -1713,6 +1743,65 @@ class ChineseFinancialChunker(SmartChunker):
         self._propagate_section_metadata_to_children(parent_chunks, child_chunks)
         
         return parent_chunks, child_chunks
+
+    @staticmethod
+    def _observed_periods(facts):
+        """Data periods already resolved for these cells, including continued rows."""
+        periods = set()
+        for fact in facts:
+            period = fact.get("period")
+            if not period:
+                continue
+            if period["kind"] == "instant":
+                label = period["end"]
+            elif period["start"] == f"{period['year']}-01-01" and period["end"] == f"{period['year']}-12-31":
+                label = str(period["year"])
+            else:
+                label = f"{period['start']}/{period['end']}"
+            periods.add(label)
+        return sorted(periods)
+
+    def _chunk_observed_grid(self, group):
+        """Keep rows intact, with the exact same source IDs as the metric accessor."""
+        table = group.table
+        facts = table.metadata['financial_facts']
+        parent = self._create_table_parent_chunk(group)
+        by_row = {}
+        for fact in facts:
+            by_row.setdefault(fact['evidence']['row'], []).append(fact)
+        lines = [' | '.join(str(v or '').replace('\n', ' ') for v in row) for row in table.rows]
+        evidence = facts[0]['evidence']
+        context = '\n'.join(filter(None, (evidence['table_title'], evidence.get('unit_text'))))
+        content = context + '\n' + '\n'.join(lines)
+        parent = replace(parent, content=content, end_char=len(content))
+        parent.table_metadata.table_type = facts[0]['statement']
+        parent.table_metadata.time_periods = self._observed_periods(facts)
+        parent.table_metadata.source_table = evidence['table_id']
+        parent.table_metadata.bbox_space = table.metadata.get('bbox_space')
+        parent.table_metadata.fact_ids = [f['fact_id'] for f in facts]
+        parent.table_metadata.evidence_ids = [f['evidence']['evidence_id'] for f in facts]
+        parent.metadata.extraction_method = table.metadata.get('source_backend', 'table_group')
+        children = []
+        for row, selected in by_row.items():
+            rendered = [context, lines[row]]
+            for fact in selected:
+                ev = fact['evidence']
+                rendered.append(f"{ev['header']} | {fact['raw_subject']} | {fact['raw_value']}")
+            content = '\n'.join(rendered)
+            child_meta = TableMetadata(source_table=evidence['table_id'], bbox_space=parent.table_metadata.bbox_space,
+                                       table_type=selected[0]['statement'], row_count=1, column_count=len(table.rows[row]),
+                                       time_periods=self._observed_periods(selected),
+                                       fact_ids=[f['fact_id'] for f in selected],
+                                       evidence_ids=[f['evidence']['evidence_id'] for f in selected])
+            children.append(Chunk(
+                parent_id=parent.chunk_id, chunk_type=ChunkType.TABLE_GROUP, content=content,
+                is_table=True, table_metadata=child_meta, table_structure_preserved=True,
+                element_type='table', contains_financial_data=True, position=row,
+                page_number=table.page_number, bbox=table.bbox, end_char=len(content),
+                metadata=ChunkMetadata(page_numbers=[table.page_number], source_ref=self.source_ref,
+                                       extraction_method=parent.metadata.extraction_method)))
+        parent.child_ids = [child.chunk_id for child in children]
+        return parent, children
     
     def _group_by_report_section(
         self,

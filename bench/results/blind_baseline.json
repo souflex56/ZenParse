@@ -1,0 +1,139 @@
+{
+  "kind": "fresh_repository_baseline",
+  "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+  "config_sha256": "54f8b3c2072e021e0bec07062de0485ec053c8107dccfd8d0e46955d3dcd4500",
+  "run_log_prefix_sha256": "f6885fde0127c33a5a5dd116a4257f38625e9615f831970a1aa65f7c548310c2",
+  "run_log_bytes": 3038852,
+  "documents": [
+    {
+      "doc_id": "000651_2024",
+      "pdf_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+      "chunks": "2025-04-28__珠海格力电器股份有限公司__000651__格力电器__2024年__年度报告_chunks.json",
+      "chunks_sha256": "9c0a05711cc89eb1a2711b7174efbfd8598e9517d22664ac775748d1e2f4644b",
+      "execution": {
+        "started": "2026-11-28 11:30:16.362",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 43.849,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "002415_2024",
+      "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+      "chunks": "2025-04-19__杭州海康威视数字技术股份有限公司__002415__海康威视__2024年__年度报告_chunks.json",
+      "chunks_sha256": "bbbccb7469a8388ff8cba835fbdb5b65deca9007488088f86d00d3110e34380f",
+      "execution": {
+        "started": "2026-11-28 11:28:35.889",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 55.627,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "000538_2024",
+      "pdf_sha256": "4da5f0ce1c6dfa8490885c196827e40ee8cdd468ef40f73c3d2b75d265147d3e",
+      "chunks": "2025-04-01__云南白药集团股份有限公司__000538__云南白药__2024年__年度报告_chunks.json",
+      "chunks_sha256": "be628b61abc134a2099b758663868403dd033f52a7ab722f3d2da1c353130f04",
+      "execution": {
+        "started": "2026-11-28 11:14:15.308",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 149.155,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "600366_2024",
+      "pdf_sha256": "f2a8a37c133117533db5a68607d315004f5e765b0ef591db6c27449c15c37a2b",
+      "chunks": "2025-04-30__宁波韵升股份有限公司__600366__宁波韵升__2024年__年度报告_chunks.json",
+      "chunks_sha256": "c9287ba311e3f693b7f968c3ff05e934e963c11f66be6b937d7827d61b6bd755",
+      "execution": {
+        "started": "2026-11-28 11:31:00.212",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 36.827,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "600600_2024",
+      "pdf_sha256": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+      "chunks": "2025-03-31__青岛啤酒股份有限公司__600600__青岛啤酒__2024年__年度报告_chunks.json",
+      "chunks_sha256": "e9fa7b3c52763c74593c4f97d0468eb56cc33e265a5784965ff3259f2789fe7c",
+      "execution": {
+        "started": "2026-11-28 11:12:47.546",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 87.761,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "600332_2024",
+      "pdf_sha256": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+      "chunks": "2025-03-14__广州白云山医药集团股份有限公司__600332__白云山__2024年__年度报告_chunks.json",
+      "chunks_sha256": "b556e3d06743ae42c9f5b6f402be68945b7f056a9f92916b7269e0a000be12e8",
+      "execution": {
+        "started": "2026-11-28 11:10:55.515",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 74.862,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "601766_2024",
+      "pdf_sha256": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+      "chunks": "2025-03-29__中国中车股份有限公司__601766__中国中车__2024年__年度报告_chunks.json",
+      "chunks_sha256": "364b9cd74b6f9b07448ab001ddcc918ce41c8af71205e73b7c107a3857c67574",
+      "execution": {
+        "started": "2026-11-28 11:12:10.377",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 37.168,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "600066_2024",
+      "pdf_sha256": "5edfe6e4ac095d6c28e17903cc87e284b5d8f75ba3be3f4515a0fbb92f5bc023",
+      "chunks": "2025-04-01__宇通客车股份有限公司__600066__宇通客车__2024年__年度报告_chunks.json",
+      "chunks_sha256": "25d6df9347afc44df6521461696ef8fe7b50b61cc40a97f32674f538781b7ab0",
+      "execution": {
+        "started": "2026-11-28 11:16:44.464",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 667.69,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "002372_2024",
+      "pdf_sha256": "ee6e08b632dc45b5090ab7da30d6fedb1b7f2b14fdfc6e489c094adfae87e981",
+      "chunks": "2025-04-16__浙江伟星新型建材股份有限公司__002372__伟星新材__2024年__年度报告_chunks.json",
+      "chunks_sha256": "a42dd77caa16fc8ff1e2a05ab1905b570fe97c1701859940c6f0d59a7d55a18b",
+      "execution": {
+        "started": "2026-11-28 11:27:52.155",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 43.733,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "001387_2024",
+      "pdf_sha256": "ebe7449861331dd62b5a523e53965d3fe51ddf55d1350baa7ab501b1240108f1",
+      "chunks": "2025-04-25__合肥雪祺电气股份有限公司__001387__雪祺电气__2024年__年度报告_chunks.json",
+      "chunks_sha256": "2b6e7904dcdf8a55869fd19abeccb2e3ca0fcb6ac85a27e2b7a0f559b3c83b21",
+      "execution": {
+        "started": "2026-11-28 11:29:31.516",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 44.845,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    }
+  ]
+}

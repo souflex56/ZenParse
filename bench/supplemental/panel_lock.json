@@ -1,0 +1,14 @@
+{
+  "intended_use": "exploratory_machine_reference_alone",
+  "scorable": 148,
+  "panel_slots": 400,
+  "sha256": {
+    "bench/manifests/blind.json": "a8c72792fb2908943c42661013a35387b4a9816224117f625b0bd2baf55e6f10",
+    "bench/manifests/blind_candidates.jsonl": "14fb0e6b85acbe9b3c6ff03f2dd198a7388532f907d1d5e49b2cc012513256e1",
+    "bench/supplemental/blind_additional.jsonl": "dea66d84360ad9c8a6fa1e66765a392a0f8551ccb8287bf918d997daa4b31950",
+    "bench/supplemental/blind_panel.jsonl": "d493292433477bcb28d1b320091bedd673cdfdaf3ebe24d3e8d2701a4730c2ca",
+    "bench/supplemental/make_panel.py": "4707ee565f57e24cf40e22b2e09494a5003832ba5165027aee8405a0ed3efe8d",
+    "bench/supplemental/transcribe.py": "5dd79d84405f5f05db7d46212168bee6cd428a376a1227336ac46b31aa6f04d9",
+    "bench/results/algorithm_lock.json": "de6e2a376c1f16448334ed964064e6ed432299223bb0df4bc79e3af6381354de"
+  }
+}

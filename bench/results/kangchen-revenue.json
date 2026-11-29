@@ -1,0 +1,332 @@
+{
+  "report": {
+    "doc_id": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+    "filename": "2021-03-23__北京康辰药业股份有限公司__603590__康辰药业__2020年__年度报告.pdf",
+    "company_code": "603590",
+    "company_name": "北京康辰药业股份有限公司",
+    "fiscal_year": 2020,
+    "report_type": "年度报告",
+    "disclosure_date": "2021-03-23",
+    "version": null,
+    "metadata_sources": {
+      "fiscal_year": "cover:1",
+      "company_code": "filename:security_code",
+      "company_name": "filename:company",
+      "disclosure_date": "filename:disclosure_date",
+      "report_type": "cover:1"
+    },
+    "year_conflict": [],
+    "parser": {
+      "backend": "mineru",
+      "version": "4.2.3",
+      "tier": "standard",
+      "schema": "docvortex.middle",
+      "schema_version": "2.0",
+      "pdf_sha256": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+      "middle_sha256": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+      "producer": {
+        "name": "mineru",
+        "version": "4.2.3"
+      },
+      "parser": {
+        "tier": "standard",
+        "parse_mode": "txt"
+      },
+      "is_full_document": true,
+      "runtime": {
+        "model_revisions": {
+          "MinerU2.5-Pro-2605-1.2B-GGUF": [
+            "9185688a0495e1577d521a757c7c0b62dd38ca48"
+          ],
+          "MinerU-4_models_torch": [
+            "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+          ]
+        },
+        "packages": {
+          "mineru": "4.2.3",
+          "docvortex": "0.6.26",
+          "mineru-llama-cpp": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        },
+        "engine": "local CLI",
+        "cold_seconds_approx": 114.35
+      }
+    }
+  },
+  "consolidated": {
+    "fact_id": "0b4d4d4be11292cbaded9355952447fb2b50503927e40d856872331b88eb4efe",
+    "doc_id": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+    "metric_key": "revenue",
+    "subject": "营业收入",
+    "raw_subject": "其中:营业收入",
+    "statement": "income_statement",
+    "scope": "consolidated",
+    "period": {
+      "kind": "duration",
+      "year": 2020,
+      "end": "2020-12-31",
+      "start": "2020-01-01"
+    },
+    "comparison": "current",
+    "basis": "reported",
+    "statement_role": "income_statement",
+    "raw_value": "808,643,947.92",
+    "value": "808643947.92",
+    "value_kind": "amount",
+    "unit": "CNY",
+    "raw_unit": "元",
+    "multiplier": 1,
+    "quantum": "0.01",
+    "status": "ok",
+    "evidence": {
+      "page": 74,
+      "table_id": "/pages/73/blocks/5",
+      "row": 2,
+      "col": 2,
+      "bbox": [
+        0.139,
+        0.618,
+        0.903,
+        0.906
+      ],
+      "granularity": "table",
+      "bbox_space": "normalized_top_left",
+      "source_path": "/pages/73/blocks/5/content/0/content/tr[2]/cell[2]",
+      "table_title": "合并利润表",
+      "title_page": 74,
+      "header": "2020年度",
+      "header_page": 74,
+      "unit_page": 74,
+      "unit_text": "单位:元 币种:人民币",
+      "currency_source": "printed",
+      "currency_text": "单位:元 币种:人民币",
+      "continuation_method": null,
+      "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+      "evidence_id": "ev:ac0f42808554f3913f2e6691aaea15efe964e52c12c2223dffb599c39ac90247",
+      "backend": "mineru"
+    }
+  },
+  "parent": {
+    "fact_id": "70d96ecb6d988c79bcfd28e4e012566b03bc144dc8cc96bbd18d0c8d234b1237",
+    "doc_id": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+    "metric_key": "revenue",
+    "subject": "营业收入",
+    "raw_subject": "一、营业收入",
+    "statement": "income_statement",
+    "scope": "parent",
+    "period": {
+      "kind": "duration",
+      "year": 2020,
+      "end": "2020-12-31",
+      "start": "2020-01-01"
+    },
+    "comparison": "current",
+    "basis": "reported",
+    "statement_role": "income_statement",
+    "raw_value": "792,437,079.81",
+    "value": "792437079.81",
+    "value_kind": "amount",
+    "unit": "CNY",
+    "raw_unit": "元",
+    "multiplier": 1,
+    "quantum": "0.01",
+    "status": "ok",
+    "evidence": {
+      "page": 76,
+      "table_id": "/pages/75/blocks/3",
+      "row": 1,
+      "col": 2,
+      "bbox": [
+        0.14,
+        0.64,
+        0.903,
+        0.911
+      ],
+      "granularity": "table",
+      "bbox_space": "normalized_top_left",
+      "source_path": "/pages/75/blocks/3/content/0/content/tr[1]/cell[2]",
+      "table_title": "母公司利润表",
+      "title_page": 76,
+      "header": "2020年度",
+      "header_page": 76,
+      "unit_page": 76,
+      "unit_text": "单位:元 币种:人民币",
+      "currency_source": "printed",
+      "currency_text": "单位:元 币种:人民币",
+      "continuation_method": null,
+      "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+      "evidence_id": "ev:b2e6805fe22e02aabd4772eb818b29b0b5f004385993406e24cae8258e88972c",
+      "backend": "mineru"
+    }
+  },
+  "prior_consolidated": {
+    "fact_id": "48a9c76f658596c44851dcea5f151b45a6f5dede1ffb177d9988dde8b1c184b8",
+    "doc_id": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+    "metric_key": "revenue",
+    "subject": "营业收入",
+    "raw_subject": "其中:营业收入",
+    "statement": "income_statement",
+    "scope": "consolidated",
+    "period": {
+      "kind": "duration",
+      "year": 2019,
+      "end": "2019-12-31",
+      "start": "2019-01-01"
+    },
+    "comparison": "prior",
+    "basis": "reported",
+    "statement_role": "income_statement",
+    "raw_value": "1,065,924,550.73",
+    "value": "1065924550.73",
+    "value_kind": "amount",
+    "unit": "CNY",
+    "raw_unit": "元",
+    "multiplier": 1,
+    "quantum": "0.01",
+    "status": "ok",
+    "evidence": {
+      "page": 74,
+      "table_id": "/pages/73/blocks/5",
+      "row": 2,
+      "col": 3,
+      "bbox": [
+        0.139,
+        0.618,
+        0.903,
+        0.906
+      ],
+      "granularity": "table",
+      "bbox_space": "normalized_top_left",
+      "source_path": "/pages/73/blocks/5/content/0/content/tr[2]/cell[3]",
+      "table_title": "合并利润表",
+      "title_page": 74,
+      "header": "2019年度",
+      "header_page": 74,
+      "unit_page": 74,
+      "unit_text": "单位:元 币种:人民币",
+      "currency_source": "printed",
+      "currency_text": "单位:元 币种:人民币",
+      "continuation_method": null,
+      "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+      "evidence_id": "ev:152881ef3c23e3d3df6b7bbac020b872f222e33bb35a083ce1a68535bd30c8f7",
+      "backend": "mineru"
+    }
+  },
+  "reported_yoy": {
+    "kind": "disclosed",
+    "value": "-24.14",
+    "unit": "%",
+    "scope": "unknown",
+    "fact_id": "d3a4a70f99a8d6c0cf9af0d982b7aad9dbb62f23fe4e074248e40b7839f03cc8",
+    "evidence": {
+      "page": 6,
+      "table_id": "/pages/5/blocks/5",
+      "row": 1,
+      "col": 3,
+      "bbox": [
+        0.096,
+        0.224,
+        0.859,
+        0.48
+      ],
+      "granularity": "table",
+      "bbox_space": "normalized_top_left",
+      "source_path": "/pages/5/blocks/5/content/0/content/tr[1]/cell[3]",
+      "table_title": "(一) 主要会计数据",
+      "title_page": 6,
+      "header": "本期比上年同期增减(%)",
+      "header_page": 6,
+      "unit_page": 6,
+      "unit_text": "单位:元 币种:人民币",
+      "currency_source": "printed",
+      "currency_text": "单位:元 币种:人民币",
+      "continuation_method": null,
+      "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+      "evidence_id": "ev:51f14fe21a7e6f71193cf0977c1f838a37e0c7f784b428725d7bb8e48ec00c35",
+      "backend": "mineru"
+    }
+  },
+  "computed_yoy": {
+    "status": "ok",
+    "kind": "derived",
+    "unit": "%",
+    "value": "-24.13684933270380158438627278",
+    "evidence": [
+      "0b4d4d4be11292cbaded9355952447fb2b50503927e40d856872331b88eb4efe",
+      "48a9c76f658596c44851dcea5f151b45a6f5dede1ffb177d9988dde8b1c184b8"
+    ],
+    "evidence_ids": [
+      "ev:ac0f42808554f3913f2e6691aaea15efe964e52c12c2223dffb599c39ac90247",
+      "ev:152881ef3c23e3d3df6b7bbac020b872f222e33bb35a083ce1a68535bd30c8f7"
+    ]
+  },
+  "corroborations": [
+    {
+      "metric_key": "revenue",
+      "scope": "unknown",
+      "year": 2020,
+      "raw_text": "2020 年，公司实现营业收入 8.09 亿元，比上年同期减少 24.14%",
+      "raw_value": "8.09",
+      "raw_unit": "亿元",
+      "value": "809000000.00",
+      "unit": "CNY",
+      "multiplier": 100000000,
+      "quantum": "1000000.00",
+      "evidence": {
+        "page": 12,
+        "source_path": "/pages/11/blocks/5",
+        "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+        "char_start": 120,
+        "char_end": 158,
+        "granularity": "text_span",
+        "evidence_id": "ev:5841143504dee78c676f6c93c964d6d905d52c53782500767f5e044329f07449"
+      },
+      "comparison_scope": "consolidated",
+      "scope_confirmed": false,
+      "status": "pass",
+      "fact_ids": [
+        "0b4d4d4be11292cbaded9355952447fb2b50503927e40d856872331b88eb4efe"
+      ],
+      "reported_yoy": {
+        "value": "-24.14",
+        "unit": "%"
+      },
+      "residual": "356052.08",
+      "tolerance": "500000.00"
+    },
+    {
+      "metric_key": "revenue",
+      "scope": "unknown",
+      "year": 2020,
+      "raw_text": "2020 年，公司实现营业收入 8.09 亿元，比上年同期减少 24.14%",
+      "raw_value": "8.09",
+      "raw_unit": "亿元",
+      "value": "809000000.00",
+      "unit": "CNY",
+      "multiplier": 100000000,
+      "quantum": "1000000.00",
+      "evidence": {
+        "page": 14,
+        "source_path": "/pages/13/blocks/3",
+        "artifact_id": "9c200f3284faa12d0410e69d770f2ea2cede4c4a07ff2d4dd58db8163414b0bb",
+        "char_start": 0,
+        "char_end": 38,
+        "granularity": "text_span",
+        "evidence_id": "ev:401d3d2cc79b39d5db6a563fd8c637ad9bd7dd3cf2e84ad8fb0c91708697fe8d"
+      },
+      "comparison_scope": "consolidated",
+      "scope_confirmed": false,
+      "status": "pass",
+      "fact_ids": [
+        "0b4d4d4be11292cbaded9355952447fb2b50503927e40d856872331b88eb4efe"
+      ],
+      "reported_yoy": {
+        "value": "-24.14",
+        "unit": "%"
+      },
+      "residual": "356052.08",
+      "tolerance": "500000.00"
+    }
+  ]
+}

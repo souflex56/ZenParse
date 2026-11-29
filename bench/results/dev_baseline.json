@@ -1,0 +1,73 @@
+{
+  "kind": "fresh_repository_baseline",
+  "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+  "config_sha256": "54f8b3c2072e021e0bec07062de0485ec053c8107dccfd8d0e46955d3dcd4500",
+  "run_log_prefix_sha256": "1ae88cf91483451794326e39bb9522ab2c0fb0da50eee02981388b82afbfa89e",
+  "run_log_bytes": 1007514,
+  "documents": [
+    {
+      "doc_id": "300617_2019",
+      "pdf_sha256": "1bb62bbfa2af52858e5434fb226a269b4cafadf1f6a455cbbeb7ad02dd522dbc",
+      "chunks": "2020-01-21__江苏安靠智能输电工程科技股份有限公司__300617__安靠智电__2019年__年度报告_chunks.json",
+      "chunks_sha256": "3f678dcb33dccd07808c4d31b84b41f64fbf6de18999d1a98ddad4cf04c7a58e",
+      "execution": {
+        "started": "2026-11-28 11:06:26.416",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 59.064,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "002099_2019",
+      "pdf_sha256": "f1ce2fa8da8088054d1d22ceaa14ddd91ea28668fc12f76ce1ca7f0b723d2be2",
+      "chunks": "2020-01-23__浙江海翔药业股份有限公司__002099__海翔药业__2019年__年度报告_chunks.json",
+      "chunks_sha256": "ee2ecddd6ec6193b84092138d01ddd6d5a534a87df94a25a2e0ad3a2d470f229",
+      "execution": {
+        "started": "2026-11-28 11:07:25.481",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 43.525,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "300703_2019",
+      "pdf_sha256": "fc603af8c907c59df3606c7b8e56b53db316df1e869216ea4fa0e23495dca629",
+      "chunks": "2020-04-18__宁波创源文化发展股份有限公司__300703__创源股份__2019年__年度报告_chunks.json",
+      "chunks_sha256": "ca2b12a9b2c645b632f5b74a95da42712752db39505b65ef354b0ffb804902ff",
+      "execution": {
+        "started": "2026-11-28 11:08:09.007",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 77.851,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    },
+    {
+      "doc_id": "603590_2020",
+      "pdf_sha256": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+      "chunks": "2021-03-23__北京康辰药业股份有限公司__603590__康辰药业__2020年__年度报告_chunks.json",
+      "chunks_sha256": "e8e1fd9fac538fcb7f511858b3950d87864eb66f03402e092860d161986be79d",
+      "execution": {
+        "started": "2026-11-28 11:09:26.859",
+        "doclayout_yolo_failed": false,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 38.658
+      }
+    },
+    {
+      "doc_id": "688558_2021",
+      "pdf_sha256": "2aebdce3b22bc8414a2c27076dc49aad8dc5ee87863e76de1308d3786893e965",
+      "chunks": "2022-04-13__南通国盛智能科技集团股份有限公司__688558__国盛智科__2021年__年度报告_chunks.json",
+      "chunks_sha256": "38d7d86c67b794e0f9b95441a79d2d118602f09546054241cb958d9751201e38",
+      "execution": {
+        "started": "2026-11-28 11:10:05.518",
+        "doclayout_yolo_failed": true,
+        "pdfplumber_tables": true,
+        "observed_log_span_seconds": 49.997,
+        "fallback_error": "'Conv' object has no attribute 'bn'"
+      }
+    }
+  ]
+}

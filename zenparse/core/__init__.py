@@ -6,8 +6,6 @@ ZenParse 核心模块
 
 from .config_manager import ConfigManager
 from .logger import Logger, get_logger
-from .enhanced_device_manager import EnhancedDeviceManager as DeviceManager
-from .enhanced_device_manager import detect_device_type as get_optimal_device
 from .exceptions import (
     ZenParseError,
     ZenSeekerException,  # 向后兼容
@@ -32,3 +30,10 @@ __all__ = [
     "RetrievalError",
     "GenerationError",
 ]
+
+
+def __getattr__(name):
+    if name in ("DeviceManager", "get_optimal_device"):
+        from .enhanced_device_manager import EnhancedDeviceManager, detect_device_type
+        return EnhancedDeviceManager if name == "DeviceManager" else detect_device_type
+    raise AttributeError(name)

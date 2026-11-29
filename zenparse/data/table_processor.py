@@ -1243,6 +1243,7 @@ class HybridTableProcessor:
                 extraction_confidence=0.95 if table.extraction_method == 'pdfplumber' else 0.85,
                 metadata={
                     **table.metadata,
+                    'financial_grid': {'rows': table.raw_data},
                     'table_dimensions': f"{table.rows}x{table.cols}",
                     'has_header': table.has_header,
                     'extraction_method': table.extraction_method,

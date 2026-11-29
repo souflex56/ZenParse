@@ -1,0 +1,35 @@
+{
+  "provenance": "historical chunk exports; parser/config identity unrecorded",
+  "documents": [
+    {
+      "doc_id": "300617_2019",
+      "pdf_sha256": "1bb62bbfa2af52858e5434fb226a269b4cafadf1f6a455cbbeb7ad02dd522dbc",
+      "chunks": "output/2020-01-21__江苏安靠智能输电工程科技股份有限公司__300617__安靠智电__2019年__年度报告_chunks_20251128_201436.json",
+      "chunks_sha256": "1a424dc7565b59b6b9ff3e1433d0983b9b7dc54ff2b80671a1f254b7d680c54d"
+    },
+    {
+      "doc_id": "002099_2019",
+      "pdf_sha256": "f1ce2fa8da8088054d1d22ceaa14ddd91ea28668fc12f76ce1ca7f0b723d2be2",
+      "chunks": "output/2020-01-23__浙江海翔药业股份有限公司__002099__海翔药业__2019年__年度报告_chunks_20251128_201529.json",
+      "chunks_sha256": "3ac6d162d412f2f034b83a223d6959f51e7e4ec500893ff6ce78e2fe238aab8b"
+    },
+    {
+      "doc_id": "300703_2019",
+      "pdf_sha256": "fc603af8c907c59df3606c7b8e56b53db316df1e869216ea4fa0e23495dca629",
+      "chunks": "output/2020-04-18__宁波创源文化发展股份有限公司__300703__创源股份__2019年__年度报告_chunks.json",
+      "chunks_sha256": "bee20e3b75a517a03dfd054a43f7738e95f51562c78412076d35757d40961456"
+    },
+    {
+      "doc_id": "603590_2020",
+      "pdf_sha256": "7b9922a4e18df11781875c49815475a37ecad1830dc2a78e9ae3322c4b42b59c",
+      "chunks": "output/2021-03-23__北京康辰药业股份有限公司__603590__康辰药业__2020年__年度报告_chunks.json",
+      "chunks_sha256": "60c19acac2057a5c63bb06d101c04f099b41c5545e2b754adf7d54d137ea8bd5"
+    },
+    {
+      "doc_id": "688558_2021",
+      "pdf_sha256": "2aebdce3b22bc8414a2c27076dc49aad8dc5ee87863e76de1308d3786893e965",
+      "chunks": "output/2022-04-13__南通国盛智能科技集团股份有限公司__688558__国盛智科__2021年__年度报告_chunks.json",
+      "chunks_sha256": "10e3f13b9e00dd82abb9c417e55206f2efdeab252e61859763321ccf00e5801e"
+    }
+  ]
+}
