@@ -1,10 +1,6 @@
-# ZenParse - 中文财报 PDF 智能分块器
+# ZenParse · 中国上市公司财报解析
 
-ZenParse 是一个专门面向 **中文上市公司财报 PDF** 的预处理工具，用来把复杂的 PDF 文档解析成 **结构化的「父子分块 + 表格组」JSON 数据**，方便后续做向量检索、问答系统、风控分析等。
-
-核心目标：**尽量不丢信息，又切成适合模型使用的小块**。
-
----
+ZenParse 帮你从非金融 A 股公司的年报里取数。比如，查康辰药业 2020 年的合并营业收入，可以直接拿到金额、单位，以及能回到年报核对的页码和单元格。年报、半年报和季报也可以按段落和表格切分，用于检索和问答。
 
 ## 适用场景
 
@@ -19,19 +15,21 @@ ZenParse 是一个专门面向 **中文上市公司财报 PDF** 的预处理工�
 - **父子分块架构（SmartChunker）**
   - 父块（ParentChunk）：尽量覆盖完整语境的一大段内容，用于构建上下文与章节结构
   - 子块（ChildChunk）：在父块内部按滑动窗口细分，适合向量检索和问答召回
-  - 
+
 - **表格上下文识别（TableGroup）**
   - 自动识别表格的标题、单位说明、注释等上下文
   - 将「标题 + 表格主体 + 注释」组合成一个 `TableGroup`，保证表格在检索/问答中不丢上下文
   - 尝试将表格内容转为标准 Markdown 表格，保留行列结构，便于前端展示或导出审阅
 
-- **多引擎 PDF 解析与与高级模型（可选）检测**
+- **多引擎 PDF 解析与高级模型（可选）检测**
   - 支持 `pdfplumber` / `unstructured` / `pymupdf` 等多种底层引擎，由 `engine_checker` 自动检测并按优先级选择
   - 在 `hybrid_table` 策略下，对“低质量表格 / 明显应该有表格却没识别出来的页面”按需触发 DocLayout‑YOLO 等高级模型做高级表格检测。
   - 自动对比并合并 `pdfplumber` 与高级模型的结果：去重、保留质量更高/更完整的表格
   - 支持从 HuggingFace 自动下载 DocLayout‑YOLO 模型，首次运行自动完成配置；详细配置说明和选型建议见 [`docs/strategy_and_models.md`](docs/strategy_and_models.md)
 
 - **报告财年识别**
+  - 财务事实入口 `process_report()` 从报告文件名和封面标题确定财年。两者冲突时，`year_conflict` 保留候选年份。每一列的期间由其表头单独解析。
+  - 原有分块入口 `process()` 使用以下报告年份规则。
   - 从文件名中的年报、半年报或季报标题识别财年。例如，`2021-03-23__公司__2020年年度报告.pdf` 的财年为 2020。父块、子块和章节块的 `metadata.fiscal_year` 以及会计准则判定均使用该年份。
   - 文件名未明确标注报告财年时，优先采用分块中一致的有效年份。若分块也缺少有效年份，则排除文件名中的完整公告日期，取剩余的唯一年份，如 `report_2020.pdf` 中的 2020。
   - 标题标注了多个不同财年，或依靠分块推断时出现年份冲突，报告财年均保留为未知。
@@ -44,15 +42,100 @@ ZenParse 是一个专门面向 **中文上市公司财报 PDF** 的预处理工�
 - **质量评估与审阅辅助**
   - 每个分块都有 `quality_score`、信息密度、连贯性等指标，便于筛选和调参与调试
   - 提供整体统计信息（页数、块数、质量分布、处理耗时），用于评估某份年报的抽取效果
-  - 附带审阅脚本（如 `scripts/preview_chunks.py`），支持将分块结果导出为 Excel，按页码排序人工检查  
-    示例：  
-    `python scripts/preview_chunks.py output/某公司年报_chunks_20251128_194530.json --show-children --limit 0 --xlsx output/review.xlsx`  
+  - 附带审阅脚本（如 `scripts/preview_chunks.py`），支持将分块结果导出为 Excel，按页码排序人工检查
+    示例：
+    `python scripts/preview_chunks.py output/某公司年报_chunks_20251128_194530.json --show-children --limit 0 --xlsx output/review.xlsx`
     更详细的审阅流程见 `docs/review_chunks.md`
 
 - **工程化与批处理能力**
   - 使用统一日志系统（默认输出到 `logs/`），方便排查问题
   - 基于 `config.yaml` 的配置化设计，可以按项目需求调整解析/分块策略
   - 提供 `runner.py` 命令行工具，支持目录遍历、文件列表、去重处理，适合批量跑整套年报
+
+---
+
+## 已经有 MinerU，为什么还要用 ZenParse？
+
+**MinerU 从 PDF 里读出文字和表格。ZenParse 再看表名、行名和列头，区分本年和上年、集团和母公司，取出你要的那笔数。**
+
+以康辰药业 2020 年年报为例，同一份文件里有两个叫“营业收入”的数字。问整个集团的收入时，该取哪一个？
+
+| 年报里的科目 | 金额（人民币元） | 来源 |
+| --- | ---: | --- |
+| 营业收入 · 整个集团 | 808,643,947.92 | PDF 第 74 页，合并利润表 |
+| 营业收入 · 仅母公司 | 792,437,079.81 | PDF 第 76 页，母公司利润表 |
+
+查询“合并营业收入”会取第一行。ZenParse 还能从上年比较列读出 1,065,924,550.73 元，并在第 6 页找到年报披露的同比降幅 24.14%。[查看这笔收入的原始单元格和核对结果](bench/results/kangchen-revenue.json)
+
+### 加上 ZenParse，能多读对多少？
+
+我们用 MinerU 4.2.3 Standard 解析了 10 家公司的年报，再让两种方法读取**同一批表格**。金额、单位、期间、合并或母公司口径都正确，并且能指回原始单元格，才算读对一项。
+
+| 用来核对的单元格 | 用通用规则读 MinerU 表格 | 用 ZenParse 读同一批表格 |
+| --- | ---: | ---: |
+| 第一组，来自 6 家公司 | 78 / 148 | **148 / 148** |
+| 第二组，来自 8 家公司，含复杂表头 | 33 / 148 | **78 / 148** |
+
+第一组的 148 个原值在 MinerU 表格中都能找到，加上 ZenParse 后多读对了 70 项。第二组也说明了目前的难点。青岛啤酒的年报把集团和母公司的金额并排放在一张表里，ZenParse 漏掉了这家公司被抽查的 35 项。
+
+两组查的是不同单元格。400 个预设项目中还有 104 个缺少可用的参考答案，已有的参考答案来自机器转录，仍待人工复核。[完整对照](bench/results/summary.md) · [错误案例](bench/results/error_audit.md) · [评测方法](bench/README.md) · [复现结果](bench/results/REPLAY.md)
+
+## 用 Python 查一笔收入
+
+仓库附有康辰药业的数字版 PDF，可以先用 pdfplumber 运行这个例子。
+
+```python
+from pathlib import Path
+from zenparse import ZenPipeline
+from zenparse.data.metrics_accessor import MetricsAccessor
+
+pdf = next(Path("input/pdfs").glob("*603590*.pdf"))
+report = ZenPipeline().process_report(pdf, backend="pdfplumber")
+metrics = MetricsAccessor(report)
+result = metrics.get_metric("revenue", period=2020, scope="consolidated")
+
+print(result["value"])                   # 808643947.92，本年合并营业收入（元）
+print(result["prior"]["value"])          # 1065924550.73，上年合并营业收入（元）
+print(result["reported_yoy"]["value"])   # -24.14，年报披露的同比变动（%）
+print(result["source_cells"][0])         # 原始行名、列头、原值和位置
+```
+
+把 `scope="consolidated"` 改为 `scope="parent"` 即可查母公司。金额保存为十进制字符串，可用 `Decimal` 计算。遇到空白、找不到科目或读数冲突时，先看 `status` 判断原因。年报明确写了零才返回零。
+
+### 回到某一天，当时能查到多少？
+
+康辰这份年报于 2021 年 3 月 23 日披露。下面的查询在披露当天可以取到收入，把日期改为前一天则返回 `no_eligible_filing`。这样做历史分析时，就能按当时已公开的信息取数。
+
+```python
+from zenparse.filings import metric_as_of
+
+observation = metric_as_of(
+    [report], company_code="603590", fiscal_year=2020, as_of="2021-03-23",
+    metric_key="revenue", scope="consolidated",
+)
+print(observation["status"])
+```
+
+同一天有两份不同版本时，查询会提示版本有歧义。要比较更正前后的金额，或核对下一份年报怎么写同一年的数字，可用 `compare_disclosures` 查看两份公告、各自的原始单元格和差额。[接口与参数](zenparse/filings.py)
+
+### 用 MinerU 批量解析 PDF
+
+在独立的 Python 3.11–3.14 环境中安装 `mineru==4.2.3` 和 Standard 模型，然后在仓库根目录运行下面的命令，把示例路径替换成该环境的 `mineru-kit` 路径。[MinerU 模型配置](https://opendatalab.github.io/MinerU/usage/model_source/)
+
+```bash
+python runner.py -i input/pdfs --financial-report mineru \
+  --mineru-executable /path/to/mineru-env/bin/mineru-kit \
+  --mineru-cache .cache/mineru -o output/financial
+```
+
+输出包含财务数据、核验结果、来源和供检索使用的分块。每份 PDF 通过 SHA-256 识别版本。页码从 1 起，表格行列从 0 起。MinerU 只提供整张表的位置时，ZenParse 会同时保存表框和 HTML 行列地址，方便核对数字。
+
+已有缓存可以在只装 PyYAML 和 loguru 的应用环境中重放。仓库附有康辰年报的整本 MinerU 缓存，可运行以下测试核对结果。
+
+```bash
+python -m pytest -q tests/test_report_pipeline.py
+```
+
 ---
 
 ## 目录结构（核心部分）

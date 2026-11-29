@@ -5,17 +5,20 @@
 """
 
 from typing import Dict, List, Tuple, Union
+from collections import defaultdict
 import os
 import re
+from time import perf_counter
+from threading import RLock
 import yaml
 
 from .core.logger import get_logger
 from .core.exceptions import ZenParseError
-from .data.pdf_parser import ChineseFinancialPDFParser
 from .data.context_identifier import ChineseFinancialContextIdentifier
 from .data.smart_chunker import ChineseFinancialChunker, fiscal_years_from_filename
 from .data.models import ParentChunk, ChildChunk, TableGroup
 from .data.standards_detector import StandardsDetector
+from .data.report_identity import file_sha256, report_identity
 
 # 页码/页眉页脚清洗正则
 PAGE_MARKER_RE = re.compile(
@@ -54,19 +57,32 @@ class ZenPipeline:
     def __init__(self, config: Union[str, Dict] = "config.yaml"):
         self.logger = get_logger("ZenPipeline")
         self.config = self._load_config(config)
+        # The legacy chunker retains source_ref and display_name while building its tree.
+        self._chunk_lock = RLock()
 
-        parser_config = self._component_config("pdf_parsing")
+        self._parser_config = self._component_config("pdf_parsing")
         context_config = self._component_config("context")
         chunking_config = self._component_config("chunking")
 
         try:
-            self.parser = ChineseFinancialPDFParser(parser_config)
+            self._parser = None
             self.context_identifier = ChineseFinancialContextIdentifier(context_config)
             self.chunker = ChineseFinancialChunker(chunking_config)
             self.standards_detector = StandardsDetector(self.config)
             self.last_standards_profile = None
         except Exception as exc:
             raise ZenParseError(f"组件初始化失败: {exc}") from exc
+
+    @property
+    def parser(self):
+        if self._parser is None:
+            from .data import ChineseFinancialPDFParser
+            self._parser = ChineseFinancialPDFParser(self._parser_config)
+        return self._parser
+
+    @parser.setter
+    def parser(self, parser):
+        self._parser = parser
 
     def _load_config(self, config_source: Union[str, Dict]) -> Dict:
         """加载配置（支持 YAML 路径或字典）"""
@@ -126,6 +142,69 @@ class ZenPipeline:
         # 传递 source_ref 给 parser (如果 parser 需要记录 source_ref 到 Element)
         # 目前 Element 还没有 source_ref，暂时只传 pdf_path
         elements = self.parser.parse(pdf_path)
+        with self._chunk_lock:
+            parents, children, groups, profile = self._chunk(elements, pdf_path, source_ref)
+            self.last_standards_profile = profile
+        return parents, children, groups
+
+    def process_report(self, pdf_path, *, backend="mineru", cache_dir=None,
+                       executable="mineru-kit", tier="standard"):
+        """Parse once and return a JSON-serializable annual report with facts and source links.
+
+        The MinerU cache is bound to the original PDF bytes and parser identity.
+        The pdfplumber option provides source cell geometry for digital PDFs.
+        """
+        from .data.financial_facts import extract_financial_report
+        from .data.financial_tables import legacy_tables
+        from .data.mineru_backend import mineru_tables
+
+        pdf_path = os.fspath(pdf_path)
+        doc_id = file_sha256(pdf_path)
+        start = perf_counter()
+        if backend == "mineru":
+            elements = mineru_tables(pdf_path, cache_dir=cache_dir, executable=executable, tier=tier)
+        elif backend == "pdfplumber":
+            elements = legacy_tables(pdf_path)
+        else:
+            raise ValueError(f"Unknown financial report backend: {backend}")
+        if file_sha256(pdf_path) != doc_id:
+            raise ValueError("Source PDF changed during extraction")
+        parsed = perf_counter()
+        report = report_identity(pdf_path, elements, doc_id)
+        if backend == "mineru":
+            from .data.mineru_backend import MINERU_VERSION
+            provenance = {'backend': backend, 'version': MINERU_VERSION, 'tier': tier,
+                          'schema': 'docvortex.middle', 'schema_version': '2.0'}
+            if elements:
+                provenance.update(elements[0].metadata.get('parser_provenance', {}))
+        else:
+            from importlib.metadata import version
+            provenance = {'backend': backend, 'version': version('pdfplumber')}
+        report['parser'] = provenance
+        result = extract_financial_report(elements, report)
+        tables = defaultdict(list)
+        for fact in result['facts']:
+            evidence = fact['evidence']
+            tables[evidence['table_id']].append(fact)
+        for element in elements:
+            facts = tables.get(element.metadata.get('source_path'))
+            if facts:
+                element.metadata['financial_facts'] = facts
+        extracted = perf_counter()
+        with self._chunk_lock:
+            parents, children, groups, profile = self._chunk(elements, pdf_path, doc_id, report=report)
+            self.last_standards_profile = profile
+        return {
+            **result, 'schema_version': 'zenparse.financial.v1', 'source': os.path.basename(pdf_path),
+            'sources': {doc_id: {'id': doc_id, 'display_name': os.path.basename(pdf_path),
+                                 'sha256': doc_id}}, 'report': report,
+            'overview': {'accounting_standards': profile.to_dict(), 'table_groups': len(groups)},
+            'parents': [p.to_dict() for p in parents], 'children': [c.to_dict() for c in children],
+            'timing_seconds': {'parse_or_replay': parsed - start, 'finance': extracted - parsed,
+                               'chunking': perf_counter() - extracted},
+        }
+
+    def _chunk(self, elements, pdf_path, source_ref, *, report=None):
 
         # 清洗页码/页眉页脚，避免干扰 chunk content（保留 metadata.page_numbers）
         self.logger.info("Step 1.5: 清洗页码与页眉页脚")
@@ -148,7 +227,13 @@ class ZenPipeline:
         )
 
         # 准则判定（不改变返回结构，将结果保存在实例属性中）
-        fiscal_year = self._infer_fiscal_year(parent_chunks, child_chunks, pdf_path)
-        self.last_standards_profile = self.standards_detector.detect(elements, fiscal_year)
-
-        return parent_chunks, child_chunks, table_groups
+        if report is None:
+            fiscal_year = self._infer_fiscal_year(parent_chunks, child_chunks, pdf_path)
+        else:
+            fiscal_year = report['fiscal_year']
+            for chunk in parent_chunks + child_chunks:
+                chunk.metadata.fiscal_year = fiscal_year
+                chunk.metadata.company_name = report['company_name']
+                chunk.metadata.company_code = report['company_code']
+        profile = self.standards_detector.detect(elements, fiscal_year)
+        return parent_chunks, child_chunks, table_groups, profile

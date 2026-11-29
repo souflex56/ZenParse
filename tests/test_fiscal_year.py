@@ -9,8 +9,9 @@ from zenparse.pipeline import ZenPipeline
 @pytest.fixture
 def pipeline(monkeypatch):
     # Keep the real chunker, context identifier and standards detector.
-    monkeypatch.setattr("zenparse.pipeline.ChineseFinancialPDFParser", Mock())
-    return ZenPipeline({})
+    result = ZenPipeline({})
+    result.parser = Mock()
+    return result
 
 
 def chunk(year):

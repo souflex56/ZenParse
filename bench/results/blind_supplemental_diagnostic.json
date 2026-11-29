@@ -1,0 +1,5538 @@
+{
+  "label_status": "machine_or_partial_reference_diagnostic",
+  "lock_sha256": "31762fc76cddeded9e3d5e6298953171cc27d174f8caf6ab2cf4af76e48fddbb",
+  "runtime": "macOS-27.2.1-arm64-arm-64bit",
+  "documents": {
+    "000651_2024": {
+      "issuer": "000651",
+      "pdf_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+      "reference_status": {
+        "exact_token": 18,
+        "unresolved": 22
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.06309629103634506,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 0,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "closing_cash",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03943283297121525,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 0,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "closing_cash",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.02452112501487136,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 0,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "closing_cash",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {
+            "pass": 1
+          },
+          "verification": {
+            "ok_observations": 24,
+            "observations_with_decided_checks": 3,
+            "verified_fact_rate": 0.125,
+            "rules": {
+              "revenue_yoy/pass": 1
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "9c0a05711cc89eb1a2711b7174efbfd8598e9517d22664ac775748d1e2f4644b",
+        "execution": {
+          "started": "2026-11-28 11:30:16.362",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 43.849,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+        "middle_sha256": "436075171a647f018e4a521f5a58da00b7e03420f92b4bab8233db52512f27c4",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 326.751
+        },
+        "file_sha256": "bb9f1265fcb4f51336a018a4ab6a8af2d0a53009dea83d50fbe57c6af16d30d1",
+        "replay_seconds": 0.11907579109538347,
+        "cold_parse_seconds": 326.751
+      }
+    },
+    "002415_2024": {
+      "issuer": "002415",
+      "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+      "reference_status": {
+        "exact_token": 18,
+        "unresolved": 22
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.07914570800494403,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 13,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "rd_expenses",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.033324917079880834,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 17,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "rd_expenses",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.025401749997399747,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 13,
+            "linked_period_exact": 13,
+            "linked_scope_exact": 13,
+            "source_cell_recovered": 17,
+            "answered": 14,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 14,
+            "unit_exact": 14,
+            "correct_page": 14,
+            "logical_cell_evidence": 13,
+            "tp": 13,
+            "fn": 5,
+            "fp": 1,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "d472020aac6348775df4e78d4d8adccdabf6d2a72fa9a742e24f98aab95b9d45",
+                  "doc_id": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+                  "metric_key": "operating_cost",
+                  "subject": "营业成本",
+                  "raw_subject": "减:营业成本",
+                  "statement": "income_statement",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "duration",
+                    "year": 2024,
+                    "end": "2024-12-31",
+                    "start": "2024-01-01"
+                  },
+                  "comparison": "current",
+                  "basis": "reported",
+                  "statement_role": "income_statement",
+                  "raw_value": "51,953,857,912.21",
+                  "value": "51953857912.21",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "元",
+                  "multiplier": 1,
+                  "quantum": "0.01",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 161,
+                    "table_id": "/pages/160/blocks/4",
+                    "row": 2,
+                    "col": 2,
+                    "bbox": [
+                      0.082,
+                      0.159,
+                      0.941,
+                      0.878
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/160/blocks/4/content/0/content/tr[2]/cell[2]",
+                    "table_title": "合并利润表",
+                    "title_page": 161,
+                    "header": "本年发生额",
+                    "header_page": 161,
+                    "unit_page": 161,
+                    "unit_text": "单位:人民币元",
+                    "currency_source": "assumed_cny",
+                    "currency_text": null,
+                    "continuation_method": null,
+                    "artifact_id": "b73424a9ae4e2f9a303605f7af5998fab583f5e021a38e7657ccc412838bb2a7",
+                    "evidence_id": "ev:8af0aae491ea107334ee33d02aa643c36dccfb51ed30e85610d29384fd54954a",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            }
+          ],
+          "check_counts": {
+            "not_applicable": 8,
+            "pass": 1
+          },
+          "verification": {
+            "ok_observations": 84,
+            "observations_with_decided_checks": 2,
+            "verified_fact_rate": 0.023809523809523808,
+            "rules": {
+              "balance_equation/not_applicable": 4,
+              "revenue_summary_agreement/pass": 1,
+              "cash_reconciliation/not_applicable": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "bbbccb7469a8388ff8cba835fbdb5b65deca9007488088f86d00d3110e34380f",
+        "execution": {
+          "started": "2026-11-28 11:28:35.889",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 55.627,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+        "middle_sha256": "b73424a9ae4e2f9a303605f7af5998fab583f5e021a38e7657ccc412838bb2a7",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 213.537
+        },
+        "file_sha256": "6926d239919888f803d0ebc2a0c9c3e9e49883e31bf358f2827b07fac64a8541",
+        "replay_seconds": 0.11819599999580532,
+        "cold_parse_seconds": 213.537
+      }
+    },
+    "000538_2024": {
+      "issuer": "000538",
+      "pdf_sha256": "4da5f0ce1c6dfa8490885c196827e40ee8cdd468ef40f73c3d2b75d265147d3e",
+      "reference_status": {
+        "exact_token": 6,
+        "unresolved": 34
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.0911692080553621,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 6,
+            "positive_slots": 6,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 6,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 6,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 6,
+            "fp": 0,
+            "unresolved_reference": 34
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03796212503220886,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 6,
+            "positive_slots": 6,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 6,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 6,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 6,
+            "fp": 0,
+            "unresolved_reference": 34
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.02536720794159919,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 6,
+            "positive_slots": 6,
+            "linked_slots": 6,
+            "linked_period_exact": 6,
+            "linked_scope_exact": 6,
+            "source_cell_recovered": 6,
+            "answered": 6,
+            "conflicts": 0,
+            "reference_token_boxes": 6,
+            "numerical_exact": 6,
+            "unit_exact": 6,
+            "correct_page": 6,
+            "logical_cell_evidence": 6,
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "unresolved_reference": 34
+          },
+          "errors": [],
+          "check_counts": {
+            "pass": 11
+          },
+          "verification": {
+            "ok_observations": 158,
+            "observations_with_decided_checks": 29,
+            "verified_fact_rate": 0.18354430379746836,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "be628b61abc134a2099b758663868403dd033f52a7ab722f3d2da1c353130f04",
+        "execution": {
+          "started": "2026-11-28 11:14:15.308",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 149.155,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "4da5f0ce1c6dfa8490885c196827e40ee8cdd468ef40f73c3d2b75d265147d3e",
+        "middle_sha256": "b794a9380a504976128d9e0b25406fc71e8ae943ce7c9287b6936c30b698d3c7",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 105.704
+        },
+        "file_sha256": "e74c19e7a998561f50f8d64fd97d407f1caf327643e95f3b068dd826a4334432",
+        "replay_seconds": 0.12292254203930497,
+        "cold_parse_seconds": 105.704
+      }
+    },
+    "600366_2024": {
+      "issuer": "600366",
+      "pdf_sha256": "f2a8a37c133117533db5a68607d315004f5e765b0ef591db6c27449c15c37a2b",
+      "reference_status": {
+        "unresolved": 40
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.059635791927576065,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03212387498933822,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.02530087495688349,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {
+            "pass": 11
+          },
+          "verification": {
+            "ok_observations": 130,
+            "observations_with_decided_checks": 29,
+            "verified_fact_rate": 0.2230769230769231,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "c9287ba311e3f693b7f968c3ff05e934e963c11f66be6b937d7827d61b6bd755",
+        "execution": {
+          "started": "2026-11-28 11:31:00.212",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 36.827,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "f2a8a37c133117533db5a68607d315004f5e765b0ef591db6c27449c15c37a2b",
+        "middle_sha256": "68244df4106bca63dc1ae427b6a0b32c56890b93fcf7fcdbf00c9bd72e7c7bff",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 127.649
+        },
+        "file_sha256": "f0eb21359d732c88f7a281ca371029540c37983746c62737e822c267c59d968b",
+        "replay_seconds": 0.12065291695762426,
+        "cold_parse_seconds": 127.649
+      }
+    },
+    "600600_2024": {
+      "issuer": "600600",
+      "pdf_sha256": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+      "reference_status": {
+        "exact_token": 35,
+        "unresolved": 5
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.08443049993366003,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 0,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 35,
+            "fp": 0,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "rd_expenses",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03843904205132276,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 29,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 35,
+            "fp": 0,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "rd_expenses",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.02371254190802574,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 29,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 35,
+            "fp": 0,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "revenue",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_cost",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "operating_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "profit_before_tax",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "rd_expenses",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "taxes_and_surcharges",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {
+            "pass": 1
+          },
+          "verification": {
+            "ok_observations": 24,
+            "observations_with_decided_checks": 3,
+            "verified_fact_rate": 0.125,
+            "rules": {
+              "revenue_yoy/pass": 1
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "e9fa7b3c52763c74593c4f97d0468eb56cc33e265a5784965ff3259f2789fe7c",
+        "execution": {
+          "started": "2026-11-28 11:12:47.546",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 87.761,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "middle_sha256": "b03d33ef66582f734799afe8f284ffc8025de19e25ffaab435b662fb948bdad6",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 93.359
+        },
+        "file_sha256": "111c8974bcda39e07e283725aefafac0a033c277204201439b7960e4382f4bd0",
+        "replay_seconds": 0.1195125839440152,
+        "cold_parse_seconds": 93.359
+      }
+    },
+    "600332_2024": {
+      "issuer": "600332",
+      "pdf_sha256": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+      "reference_status": {
+        "unresolved": 27,
+        "exact_token": 13
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.07248895894736052,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 27,
+            "scorable_slots": 13,
+            "positive_slots": 13,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 9,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 13,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 13,
+            "fp": 0
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "closing_cash",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.050871332990936935,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 27,
+            "scorable_slots": 13,
+            "positive_slots": 13,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 9,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 13,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 13,
+            "fp": 0
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "income_statement",
+                "consolidated",
+                "net_profit",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "operating_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "investing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "financing_cash_flow",
+                "2023-01-01",
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "cash_flow",
+                "consolidated",
+                "closing_cash",
+                "2024-01-01",
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.030712499981746078,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 27,
+            "scorable_slots": 13,
+            "positive_slots": 13,
+            "linked_slots": 9,
+            "linked_period_exact": 9,
+            "linked_scope_exact": 9,
+            "source_cell_recovered": 9,
+            "answered": 13,
+            "conflicts": 0,
+            "reference_token_boxes": 13,
+            "numerical_exact": 13,
+            "unit_exact": 13,
+            "correct_page": 13,
+            "logical_cell_evidence": 9,
+            "tp": 9,
+            "fn": 4,
+            "fp": 4
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "57923d07f6f4b772cb9ac2141031fe413f992300e7fbc9f20452e429ba4c896a",
+                  "doc_id": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+                  "metric_key": "total_equity",
+                  "subject": "股东权益合计",
+                  "raw_subject": "股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2024,
+                    "end": "2024-12-31",
+                    "start": null
+                  },
+                  "comparison": "current",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "37,769,635,746.39",
+                  "value": "37769635746.39",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "元",
+                  "multiplier": 1,
+                  "quantum": "0.01",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 166,
+                    "table_id": "/pages/165/blocks/4",
+                    "row": 45,
+                    "col": 2,
+                    "bbox": [
+                      0.038,
+                      0.122,
+                      0.951,
+                      0.916
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/165/blocks/4/content/0/content/tr[45]/cell[2]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 166,
+                    "header": "2024年12月31日",
+                    "header_page": 166,
+                    "unit_page": 166,
+                    "unit_text": "单位:人民币元",
+                    "currency_source": "assumed_cny",
+                    "currency_text": null,
+                    "continuation_method": null,
+                    "artifact_id": "cf0935f398b9150488398d9564d94b3dd959a5905e9339870283e992e80dd60a",
+                    "evidence_id": "ev:bfaadbd124ab0431296aa7c820d06e8484017a86c0f42a4c075418c7bd1727ac",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "63d688292a8e7b7bb928b1b47628501fd5797963f7c89105e5b41e39de3673fe",
+                  "doc_id": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+                  "metric_key": "total_equity",
+                  "subject": "股东权益合计",
+                  "raw_subject": "股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2023,
+                    "end": "2023-12-31",
+                    "start": null
+                  },
+                  "comparison": "prior",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "36,677,823,906.80",
+                  "value": "36677823906.80",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "元",
+                  "multiplier": 1,
+                  "quantum": "0.01",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 166,
+                    "table_id": "/pages/165/blocks/4",
+                    "row": 45,
+                    "col": 3,
+                    "bbox": [
+                      0.038,
+                      0.122,
+                      0.951,
+                      0.916
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/165/blocks/4/content/0/content/tr[45]/cell[3]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 166,
+                    "header": "2023年12月31日",
+                    "header_page": 166,
+                    "unit_page": 166,
+                    "unit_text": "单位:人民币元",
+                    "currency_source": "assumed_cny",
+                    "currency_text": null,
+                    "continuation_method": null,
+                    "artifact_id": "cf0935f398b9150488398d9564d94b3dd959a5905e9339870283e992e80dd60a",
+                    "evidence_id": "ev:f4a9532de043351af34fd5f2a4d6d3739735d473188813ac1c661c1261186e13",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "32d2f8dc0fdefa412c2cf33a0bd9231f5907ca89dc59ec1bef240c9f2de49096",
+                  "doc_id": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+                  "metric_key": "equity_parent",
+                  "subject": "归属于母公司股东权益合计",
+                  "raw_subject": "归属于母公司股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2024,
+                    "end": "2024-12-31",
+                    "start": null
+                  },
+                  "comparison": "current",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "35,904,527,868.59",
+                  "value": "35904527868.59",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "元",
+                  "multiplier": 1,
+                  "quantum": "0.01",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 166,
+                    "table_id": "/pages/165/blocks/4",
+                    "row": 43,
+                    "col": 2,
+                    "bbox": [
+                      0.038,
+                      0.122,
+                      0.951,
+                      0.916
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/165/blocks/4/content/0/content/tr[43]/cell[2]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 166,
+                    "header": "2024年12月31日",
+                    "header_page": 166,
+                    "unit_page": 166,
+                    "unit_text": "单位:人民币元",
+                    "currency_source": "assumed_cny",
+                    "currency_text": null,
+                    "continuation_method": null,
+                    "artifact_id": "cf0935f398b9150488398d9564d94b3dd959a5905e9339870283e992e80dd60a",
+                    "evidence_id": "ev:102e6d80b939d69ad0c83496f7a2014e9489fcffdfbc972357d22f10a710b774",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "05feab4ec497b9fa3cae070e7acbc4662def26ea469c28dd7e8781ea63cc6537",
+                  "doc_id": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+                  "metric_key": "equity_parent",
+                  "subject": "归属于母公司股东权益合计",
+                  "raw_subject": "归属于母公司股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2023,
+                    "end": "2023-12-31",
+                    "start": null
+                  },
+                  "comparison": "prior",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "34,919,280,946.71",
+                  "value": "34919280946.71",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "元",
+                  "multiplier": 1,
+                  "quantum": "0.01",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 166,
+                    "table_id": "/pages/165/blocks/4",
+                    "row": 43,
+                    "col": 3,
+                    "bbox": [
+                      0.038,
+                      0.122,
+                      0.951,
+                      0.916
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/165/blocks/4/content/0/content/tr[43]/cell[3]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 166,
+                    "header": "2023年12月31日",
+                    "header_page": 166,
+                    "unit_page": 166,
+                    "unit_text": "单位:人民币元",
+                    "currency_source": "assumed_cny",
+                    "currency_text": null,
+                    "continuation_method": null,
+                    "artifact_id": "cf0935f398b9150488398d9564d94b3dd959a5905e9339870283e992e80dd60a",
+                    "evidence_id": "ev:1fbb573426c4d45bf9bd8179cacb031189eac6b6a5df9da1a280088af54b37d8",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            }
+          ],
+          "check_counts": {
+            "pass": 11
+          },
+          "verification": {
+            "ok_observations": 166,
+            "observations_with_decided_checks": 29,
+            "verified_fact_rate": 0.1746987951807229,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "b556e3d06743ae42c9f5b6f402be68945b7f056a9f92916b7269e0a000be12e8",
+        "execution": {
+          "started": "2026-11-28 11:10:55.515",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 74.862,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "527e5dd9d31a64ea7ed1dab090c8ddc1e00aab30fc8beb059597582d39322294",
+        "middle_sha256": "cf0935f398b9150488398d9564d94b3dd959a5905e9339870283e992e80dd60a",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 195.177
+        },
+        "file_sha256": "a689f133c396d19f7b45349ff7ed40708b878a361ffa236f1a017283e267c3e0",
+        "replay_seconds": 0.1572768329642713,
+        "cold_parse_seconds": 195.177
+      }
+    },
+    "601766_2024": {
+      "issuer": "601766",
+      "pdf_sha256": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+      "reference_status": {
+        "exact_token": 35,
+        "unresolved": 5
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.06695391598623246,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 33,
+            "linked_period_exact": 33,
+            "linked_scope_exact": 33,
+            "source_cell_recovered": 33,
+            "answered": 33,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 33,
+            "unit_exact": 33,
+            "correct_page": 33,
+            "logical_cell_evidence": 33,
+            "tp": 33,
+            "fn": 2,
+            "fp": 0,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03311650000978261,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 33,
+            "linked_period_exact": 33,
+            "linked_scope_exact": 33,
+            "source_cell_recovered": 33,
+            "answered": 33,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 33,
+            "unit_exact": 33,
+            "correct_page": 33,
+            "logical_cell_evidence": 33,
+            "tp": 33,
+            "fn": 2,
+            "fp": 0,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.028565832995809615,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 35,
+            "positive_slots": 35,
+            "linked_slots": 33,
+            "linked_period_exact": 33,
+            "linked_scope_exact": 33,
+            "source_cell_recovered": 33,
+            "answered": 35,
+            "conflicts": 0,
+            "reference_token_boxes": 35,
+            "numerical_exact": 35,
+            "unit_exact": 35,
+            "correct_page": 35,
+            "logical_cell_evidence": 33,
+            "tp": 33,
+            "fn": 2,
+            "fp": 2,
+            "unresolved_reference": 5
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "7be0bb9aac37d093c8e02dc5ecd07a55270c6b83381058c8dcedb3b94bcc7263",
+                  "doc_id": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+                  "metric_key": "total_equity",
+                  "subject": "股东权益合计",
+                  "raw_subject": "股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2024,
+                    "end": "2024-12-31",
+                    "start": null
+                  },
+                  "comparison": "current",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "210,194,594",
+                  "value": "210194594000",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "千元",
+                  "multiplier": 1000,
+                  "quantum": "1000",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 91,
+                    "table_id": "/pages/90/blocks/5",
+                    "row": 37,
+                    "col": 2,
+                    "bbox": [
+                      0.139,
+                      0.165,
+                      0.903,
+                      0.834
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/90/blocks/5/content/0/content/tr[37]/cell[2]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 91,
+                    "header": "2024年12月31日",
+                    "header_page": 91,
+                    "unit_page": 91,
+                    "unit_text": "单位:千元 币种:人民币",
+                    "currency_source": "printed",
+                    "currency_text": "单位:千元 币种:人民币",
+                    "continuation_method": null,
+                    "artifact_id": "edd029a1ed42ae00ebcfd483a12ebfcab262bed9e47e607056e32c74d37b4eca",
+                    "evidence_id": "ev:e06cf20c88b2bd213dd777fb7f1732c8e54ad59f05852128bca69fbded515a27",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "evidence",
+              "claims": [
+                {
+                  "fact_id": "d4bae0b4b6053668136440e7e394ac5f3bfde2309b1568bee57e3e19be9d71b3",
+                  "doc_id": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+                  "metric_key": "total_equity",
+                  "subject": "股东权益合计",
+                  "raw_subject": "股东权益合计",
+                  "statement": "balance_sheet",
+                  "scope": "consolidated",
+                  "period": {
+                    "kind": "instant",
+                    "year": 2023,
+                    "end": "2023-12-31",
+                    "start": null
+                  },
+                  "comparison": "prior",
+                  "basis": "reported",
+                  "statement_role": "balance_sheet",
+                  "raw_value": "196,523,315",
+                  "value": "196523315000",
+                  "value_kind": "amount",
+                  "unit": "CNY",
+                  "raw_unit": "千元",
+                  "multiplier": 1000,
+                  "quantum": "1000",
+                  "status": "ok",
+                  "evidence": {
+                    "page": 91,
+                    "table_id": "/pages/90/blocks/5",
+                    "row": 37,
+                    "col": 3,
+                    "bbox": [
+                      0.139,
+                      0.165,
+                      0.903,
+                      0.834
+                    ],
+                    "granularity": "table",
+                    "bbox_space": "normalized_top_left",
+                    "source_path": "/pages/90/blocks/5/content/0/content/tr[37]/cell[3]",
+                    "table_title": "合并资产负债表（续）",
+                    "title_page": 91,
+                    "header": "2023年12月31日",
+                    "header_page": 91,
+                    "unit_page": 91,
+                    "unit_text": "单位:千元 币种:人民币",
+                    "currency_source": "printed",
+                    "currency_text": "单位:千元 币种:人民币",
+                    "continuation_method": null,
+                    "artifact_id": "edd029a1ed42ae00ebcfd483a12ebfcab262bed9e47e607056e32c74d37b4eca",
+                    "evidence_id": "ev:2c1b9453522625a919ce33b04513f2ef339f551d7c320aca00340b4d2b95bc0d",
+                    "backend": "mineru"
+                  }
+                }
+              ]
+            }
+          ],
+          "check_counts": {
+            "pass": 9
+          },
+          "verification": {
+            "ok_observations": 144,
+            "observations_with_decided_checks": 27,
+            "verified_fact_rate": 0.1875,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "364b9cd74b6f9b07448ab001ddcc918ce41c8af71205e73b7c107a3857c67574",
+        "execution": {
+          "started": "2026-11-28 11:12:10.377",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 37.168,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+        "middle_sha256": "edd029a1ed42ae00ebcfd483a12ebfcab262bed9e47e607056e32c74d37b4eca",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 102.782
+        },
+        "file_sha256": "1ca4d1291a3a51cc551697848e4a59f13e3f93c8684b6aec374829d085c47116",
+        "replay_seconds": 0.11408495798241347,
+        "cold_parse_seconds": 102.782
+      }
+    },
+    "600066_2024": {
+      "issuer": "600066",
+      "pdf_sha256": "5edfe6e4ac095d6c28e17903cc87e284b5d8f75ba3be3f4515a0fbb92f5bc023",
+      "reference_status": {
+        "unresolved": 40
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.07922958303242922,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03249945805873722,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.028327500098384917,
+          "cost_currency": null,
+          "counts": {
+            "unresolved_reference": 40
+          },
+          "errors": [],
+          "check_counts": {
+            "pass": 11
+          },
+          "verification": {
+            "ok_observations": 163,
+            "observations_with_decided_checks": 29,
+            "verified_fact_rate": 0.17791411042944785,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "25d6df9347afc44df6521461696ef8fe7b50b61cc40a97f32674f538781b7ab0",
+        "execution": {
+          "started": "2026-11-28 11:16:44.464",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 667.69,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "5edfe6e4ac095d6c28e17903cc87e284b5d8f75ba3be3f4515a0fbb92f5bc023",
+        "middle_sha256": "eaa7e321d3136821621867c1e4a9580dd21a886128d711ebf9ec587904212239",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 85.216
+        },
+        "file_sha256": "d718366aca13e1e2ec72450d33b89a409c295e578f6ebeab213b554962a51caf",
+        "replay_seconds": 0.10890879202634096,
+        "cold_parse_seconds": 85.216
+      }
+    },
+    "002372_2024": {
+      "issuer": "002372",
+      "pdf_sha256": "ee6e08b632dc45b5090ab7da30d6fedb1b7f2b14fdfc6e489c094adfae87e981",
+      "reference_status": {
+        "exact_token": 18,
+        "unresolved": 22
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.052731917006894946,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 18,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.031022667069919407,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 18,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 18,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_assets",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "current_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.019533790997229517,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 18,
+            "positive_slots": 18,
+            "linked_slots": 12,
+            "linked_period_exact": 12,
+            "linked_scope_exact": 12,
+            "source_cell_recovered": 18,
+            "answered": 12,
+            "conflicts": 0,
+            "reference_token_boxes": 18,
+            "numerical_exact": 12,
+            "unit_exact": 12,
+            "correct_page": 12,
+            "logical_cell_evidence": 12,
+            "tp": 12,
+            "fn": 6,
+            "fp": 0,
+            "unresolved_reference": 22
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_liabilities",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2023-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {
+            "pass": 9,
+            "not_applicable": 2
+          },
+          "verification": {
+            "ok_observations": 125,
+            "observations_with_decided_checks": 23,
+            "verified_fact_rate": 0.184,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/not_applicable": 2,
+              "balance_equation/pass": 2,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "a42dd77caa16fc8ff1e2a05ab1905b570fe97c1701859940c6f0d59a7d55a18b",
+        "execution": {
+          "started": "2026-11-28 11:27:52.155",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 43.733,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "ee6e08b632dc45b5090ab7da30d6fedb1b7f2b14fdfc6e489c094adfae87e981",
+        "middle_sha256": "bd52bcc61b96ebf845f1948abb8a8fbddb9cfae0f3d91ebd682ed773be234083",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 163.68
+        },
+        "file_sha256": "b7e2e266b64320b41d20b9e3f92c38799f85e5ca538c6d1db0c7473564254181",
+        "replay_seconds": 0.09308966703247279,
+        "cold_parse_seconds": 163.68
+      }
+    },
+    "001387_2024": {
+      "issuer": "001387",
+      "pdf_sha256": "ebe7449861331dd62b5a523e53965d3fe51ddf55d1350baa7ab501b1240108f1",
+      "reference_status": {
+        "exact_token": 5,
+        "unresolved": 35
+      },
+      "arms": {
+        "current": {
+          "status": "ok",
+          "wall_seconds": 0.0888157089939341,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 5,
+            "positive_slots": 5,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 2,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 5,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 5,
+            "fp": 0,
+            "unresolved_reference": 35
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "mineru": {
+          "status": "ok",
+          "wall_seconds": 0.03520741604734212,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 5,
+            "positive_slots": 5,
+            "linked_slots": 0,
+            "linked_period_exact": 0,
+            "linked_scope_exact": 0,
+            "source_cell_recovered": 5,
+            "answered": 0,
+            "conflicts": 0,
+            "reference_token_boxes": 5,
+            "numerical_exact": 0,
+            "unit_exact": 0,
+            "correct_page": 0,
+            "logical_cell_evidence": 0,
+            "tp": 0,
+            "fn": 5,
+            "fp": 0,
+            "unresolved_reference": 35
+          },
+          "errors": [
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "cash",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "accounts_receivable",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "inventories",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "total_equity",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            },
+            {
+              "slot": [
+                "balance_sheet",
+                "consolidated",
+                "equity_parent",
+                null,
+                "2024-12-31",
+                "reported"
+              ],
+              "error": "missing",
+              "claims": []
+            }
+          ],
+          "check_counts": {}
+        },
+        "zen": {
+          "status": "ok",
+          "wall_seconds": 0.0302402499364689,
+          "cost_currency": null,
+          "counts": {
+            "scorable_slots": 5,
+            "positive_slots": 5,
+            "linked_slots": 5,
+            "linked_period_exact": 5,
+            "linked_scope_exact": 5,
+            "source_cell_recovered": 5,
+            "answered": 5,
+            "conflicts": 0,
+            "reference_token_boxes": 5,
+            "numerical_exact": 5,
+            "unit_exact": 5,
+            "correct_page": 5,
+            "logical_cell_evidence": 5,
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "unresolved_reference": 35
+          },
+          "errors": [],
+          "check_counts": {
+            "pass": 11
+          },
+          "verification": {
+            "ok_observations": 150,
+            "observations_with_decided_checks": 29,
+            "verified_fact_rate": 0.19333333333333333,
+            "rules": {
+              "revenue_yoy/pass": 1,
+              "balance_equation/pass": 4,
+              "revenue_summary_agreement/pass": 2,
+              "cash_reconciliation/pass": 4
+            }
+          }
+        }
+      },
+      "legacy_source": {
+        "kind": "fresh_repository_baseline",
+        "commit": "f7c4b34c93247b549460a7b755a17810fa64abd1",
+        "sha256": "2b6e7904dcdf8a55869fd19abeccb2e3ca0fcb6ac85a27e2b7a0f559b3c83b21",
+        "execution": {
+          "started": "2026-11-28 11:29:31.516",
+          "doclayout_yolo_failed": true,
+          "pdfplumber_tables": true,
+          "observed_log_span_seconds": 44.845,
+          "fallback_error": "'Conv' object has no attribute 'bn'"
+        }
+      },
+      "shared_cache": {
+        "pdf_sha256": "ebe7449861331dd62b5a523e53965d3fe51ddf55d1350baa7ab501b1240108f1",
+        "middle_sha256": "78c74639f4dde522c3c1f0ab28df08aad02df673bc46e21d151490e4c4149ca1",
+        "producer": {
+          "name": "mineru",
+          "version": "4.2.3"
+        },
+        "parser": {
+          "tier": "standard",
+          "parse_mode": "txt"
+        },
+        "tier": "standard",
+        "schema": "docvortex.middle",
+        "schema_version": "2.0",
+        "is_full_document": true,
+        "runtime": {
+          "model_revisions": {
+            "MinerU2.5-Pro-2605-1.2B-GGUF": [
+              "9185688a0495e1577d521a757c7c0b62dd38ca48"
+            ],
+            "MinerU-4_models_torch": [
+              "5b0dc6a7012ecc77ab8db30fe9b899d61fbdc86e"
+            ]
+          },
+          "packages": {
+            "mineru": "4.2.3",
+            "docvortex": "0.6.26",
+            "mineru-llama-cpp": "0.2.3",
+            "torch": "2.15.0",
+            "transformers": "5.24.1"
+          },
+          "engine": "local SDK",
+          "cold_seconds": 128.904
+        },
+        "file_sha256": "fe037806907cd0198bc42b091734f44f2fe144ecfced66b4d3a062561b0c28c5",
+        "replay_seconds": 0.10567612503655255,
+        "cold_parse_seconds": 128.904
+      }
+    }
+  },
+  "arms_requested": [
+    "current",
+    "mineru",
+    "zen"
+  ],
+  "python": "3.12.2",
+  "packages": {
+    "PyMuPDF": "1.26.1",
+    "pdfplumber": "0.11.8"
+  },
+  "complete": true,
+  "run_counts": {
+    "current": 10,
+    "mineru": 10,
+    "zen": 10
+  },
+  "legacy_doclayout_failures": 10,
+  "issuers_with_scorable_references": 8,
+  "total_issuers": 10,
+  "aggregate": {
+    "current": {
+      "scorable_slots": 148,
+      "positive_slots": 148,
+      "linked_slots": 33,
+      "linked_period_exact": 33,
+      "linked_scope_exact": 33,
+      "source_cell_recovered": 81,
+      "answered": 33,
+      "conflicts": 0,
+      "reference_token_boxes": 148,
+      "numerical_exact": 33,
+      "unit_exact": 33,
+      "correct_page": 33,
+      "logical_cell_evidence": 33,
+      "tp": 33,
+      "fn": 115,
+      "fp": 0,
+      "unresolved_reference": 252,
+      "precision": 1.0,
+      "recall": 0.22297297297297297,
+      "strict_f1": 0.36464088397790057,
+      "source_cell_recovery": 0.5472972972972973,
+      "period_accuracy_on_linked": 1.0,
+      "scope_accuracy_on_linked": 1.0,
+      "amount_accuracy_on_positive_slots": 0.22297297297297297,
+      "unit_accuracy_on_positive_slots": 0.22297297297297297,
+      "logical_evidence_rate": 0.22297297297297297,
+      "physical_cell_coverage": 0.0,
+      "answer_coverage": 0.22297297297297297,
+      "negative_overclaim_rate": null
+    },
+    "mineru": {
+      "scorable_slots": 148,
+      "positive_slots": 148,
+      "linked_slots": 33,
+      "linked_period_exact": 33,
+      "linked_scope_exact": 33,
+      "source_cell_recovered": 117,
+      "answered": 33,
+      "conflicts": 0,
+      "reference_token_boxes": 148,
+      "numerical_exact": 33,
+      "unit_exact": 33,
+      "correct_page": 33,
+      "logical_cell_evidence": 33,
+      "tp": 33,
+      "fn": 115,
+      "fp": 0,
+      "unresolved_reference": 252,
+      "precision": 1.0,
+      "recall": 0.22297297297297297,
+      "strict_f1": 0.36464088397790057,
+      "source_cell_recovery": 0.7905405405405406,
+      "period_accuracy_on_linked": 1.0,
+      "scope_accuracy_on_linked": 1.0,
+      "amount_accuracy_on_positive_slots": 0.22297297297297297,
+      "unit_accuracy_on_positive_slots": 0.22297297297297297,
+      "logical_evidence_rate": 0.22297297297297297,
+      "physical_cell_coverage": 0.0,
+      "answer_coverage": 0.22297297297297297,
+      "negative_overclaim_rate": null
+    },
+    "zen": {
+      "scorable_slots": 148,
+      "positive_slots": 148,
+      "linked_slots": 78,
+      "linked_period_exact": 78,
+      "linked_scope_exact": 78,
+      "source_cell_recovered": 117,
+      "answered": 85,
+      "conflicts": 0,
+      "reference_token_boxes": 148,
+      "numerical_exact": 85,
+      "unit_exact": 85,
+      "correct_page": 85,
+      "logical_cell_evidence": 78,
+      "tp": 78,
+      "fn": 70,
+      "fp": 7,
+      "unresolved_reference": 252,
+      "precision": 0.9176470588235294,
+      "recall": 0.527027027027027,
+      "strict_f1": 0.6695278969957081,
+      "source_cell_recovery": 0.7905405405405406,
+      "period_accuracy_on_linked": 1.0,
+      "scope_accuracy_on_linked": 1.0,
+      "amount_accuracy_on_positive_slots": 0.5743243243243243,
+      "unit_accuracy_on_positive_slots": 0.5743243243243243,
+      "logical_evidence_rate": 0.527027027027027,
+      "physical_cell_coverage": 0.0,
+      "answer_coverage": 0.5743243243243243,
+      "negative_overclaim_rate": null
+    }
+  },
+  "eligible_for_formal_interpretation": false,
+  "paired_issuer_bootstrap": {
+    "seed": 20261128,
+    "resamples": 2000,
+    "issuer_count": 8,
+    "delta_f1_ci95": [
+      0.07931061996329691,
+      0.7887323943661971
+    ]
+  }
+}

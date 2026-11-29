@@ -1,0 +1,7 @@
+{
+  "manifest_sha256": "a8c72792fb2908943c42661013a35387b4a9816224117f625b0bd2baf55e6f10",
+  "rules": {
+    "bench/candidates.py": "eed68212c6354ee59cf25df041aca3b1996d048a729c19e5ba612f32e88e8e68",
+    "bench/common.py": "4119922efa576faf43597f5f06ec43dee4ebfaf620b0ed4221e31fa87a652e5f"
+  }
+}

@@ -1046,6 +1046,7 @@ class SmartPDFParser(ChinesePDFParser):
                             extraction_confidence=0.8,  # 表格提取置信度更高
                             metadata={
                                 'source': 'pdfplumber_table', 
+                                'financial_grid': {'rows': table_data},
                                 'table_index': table_idx,
                                 'table_dimensions': f"{len(table_data)}x{len(table_data[0]) if table_data[0] else 0}"
                             }

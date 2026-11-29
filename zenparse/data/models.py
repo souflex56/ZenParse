@@ -107,6 +107,12 @@ class DocumentElement(BaseModel):
     
     # 元数据
     metadata: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def rows(self):
+        """Physical grid retained by the parser, before chunk rendering."""
+        grid = self.metadata.get("financial_grid") or {}
+        return grid.get("rows") or []
     
     def __post_init__(self):
         """初始化后处理"""
@@ -183,6 +189,10 @@ class TableMetadata(BaseModel):
     accounting_items: List[str] = field(default_factory=list)
     time_periods: List[str] = field(default_factory=list)
     bbox_estimated: bool = False  # bbox 是否为估算值
+    source_table: Optional[str] = None
+    bbox_space: Optional[str] = None
+    fact_ids: List[str] = field(default_factory=list)
+    evidence_ids: List[str] = field(default_factory=list)
 
 
 @dataclass

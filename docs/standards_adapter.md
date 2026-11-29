@@ -53,10 +53,7 @@
   - 同时把增值税剔掉了，新科目的数值天然比旧科目更小。
 - 后果：如果只看“预收款项”这一行，很容易误判“业务变差”。
 - 模块做的事：
-  - 用 `contract_liabilities_like` 这个业务指标，把：
-    - 旧报表的“预收款项 / 预收账款”  
-    - 新报表的“合同负债”  
-    一起加总成“预收类负债”，再做横向比较；
+  - 查询 `contract_liabilities_like` 时，旧报表取“预收款项”或其别名“预收账款”，新报表取“合同负债”。结果保留实际采用的科目和准则口径。
   - 在返回结果里给出一句简单提示：新旧准则含税口径不同，数值下降不一定是订单变少。
 
 ### 2.2 研发费用：旧报表里“凭空消失”
@@ -67,8 +64,8 @@
 - 模块做的事：
   - 映射表中，旧准则不强行把“管理费用”当成“研发费用”去算，避免严重高估；
   - 当在旧准则报表中提取 `rd_expenses` 指标时：
-    - 数值一般为 0；
-    - 同时在结果里自动附带一条说明：旧准则研发费用通常包含在管理费用中，未单独列示。
+    - 报表有独立披露时返回该行金额及证据。
+    - 查不到对应行时，`value` 为 `null`，可继续查阅附注。印刷数值为零时才返回零。
 
 ### 2.3 广义应收票据：被拆散的“票据资产”
 
@@ -155,40 +152,11 @@ STANDARD_SUBJECT_MAPPING = {
 
 具体这些指标在新旧准则下由哪些科目组成，就交给映射表来处理。
 
-### 3.3 统一指标访问层：帮你“想明白再给数”
+### 3.3 查询事实与准则代理指标
 
-`MetricsAccessor` 是面向上层使用的接口。
+用 `MetricsAccessor(report).get_metric("revenue", period=2020, scope="consolidated")` 查询原始主表。返回的十进制字符串 `value` 与 `unit` 可用于计算，`source_cells` 给出页、原始行列与原值。对 `status == "ok"` 的结果取数；`not_found` 表示没有匹配事实，`missing` 表示读到了披露的空格或破折号，真零保留原格证据。只有历史分块的 JSON 返回 `unavailable`，可用原 PDF 重跑 `process_report()`。
 
-- 输入：
-  - 一份报表的完整解析结果（ZenParse 输出的 JSON）；
-  - 刚才提到的 `StandardsProfile`。
-- 输出：某个业务指标的结果，例如：
-
-```json
-{
-  "metric": "contract_liabilities_like",
-  "value": 50000000.0,
-  "subjects_used": ["合同负债"],
-  "standard_used": "new",
-  "profile_flag": "new",
-  "note": "新准则口径：合同负债不含增值税。"
-}
-```
-
-或者：
-
-```json
-{
-  "metric": "rd_expenses",
-  "value": 0.0,
-  "subjects_used": [],
-  "standard_used": "old",
-  "profile_flag": "old",
-  "note": "旧准则：研发费用通常包含在管理费用中，未单独列示，数值可能为0或偏低。"
-}
-```
-
-也就是说，它不是“生搬硬套科目名”，而是先基于 `StandardsProfile` 选择新/旧科目组合，再把一些关键口径差异用一两句话说明。
+对 `contract_liabilities_like` 等映射指标，结果给出实际科目与所用准则。代理汇总带 `kind="proxy"`，缺少必要组成项会返回 `partial` 和空值。同比计算与披露的百分数各自保留证据。
 
 ---
 
@@ -215,20 +183,15 @@ STANDARD_SUBJECT_MAPPING = {
 
 ## 5. 在项目中如何使用？
 
-这一功能是完全可选、低侵入的：
+```python
+from pathlib import Path
+from zenparse import ZenPipeline
+from zenparse.data.metrics_accessor import MetricsAccessor
 
-1. 使用原来的 `ZenPipeline` 解析 PDF，拿到 `parents / children / table_groups`；
-2. 通过 `ZenPipeline.last_standards_profile` 拿到当前报表的 `StandardsProfile`；
-3. 在你的业务层构造：
-
-   ```python
-   from zenparse.data.metrics_accessor import MetricsAccessor
-
-   accessor = MetricsAccessor(report_data, standards_profile)
-   result = accessor.get_metric("contract_liabilities_like")
-   ```
-
-4. 在上层（服务接口或 LLM 提示词里）使用 `result["value"]` 和 `result["note"]`，做更稳健的解释和对比。
+pdf = next(Path("input/pdfs").glob("*603590*.pdf"))
+report = ZenPipeline().process_report(pdf, backend="pdfplumber")
+result = MetricsAccessor(report).get_metric("contract_liabilities_like", period=2020)
+```
 
 如果你只关心“切块 + 表格结构”，不做跨年份财报分析，可以完全忽略这个模块；  
 如果你希望做 5–10 年的趋势分析，或者要给大模型喂“已经考虑过会计准则差异”的指标，这三块组件就可以派上用场。
