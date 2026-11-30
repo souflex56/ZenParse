@@ -1,6 +1,9 @@
 from pathlib import Path
 
+import pytest
+
 from zenparse.data.financial_facts import extract_financial_report
+from zenparse.data.financial_tables import html_grid
 from zenparse.data.metrics_accessor import MetricsAccessor
 from zenparse.data.models import DocumentElement, ElementType
 
@@ -201,3 +204,127 @@ def test_cache_and_direct_mineru_read_share_artifact_ids(tmp_path):
     assert direct["corroborations"] == replay["corroborations"]
     assert {f["evidence"]["artifact_id"] for f in direct["facts"]} == {cache["middle_sha256"]}
     assert {c["evidence"]["artifact_id"] for c in direct["corroborations"]} == {cache["middle_sha256"]}
+
+
+@pytest.mark.parametrize(("groups", "leaves", "columns"), [
+    (("母公司", "合并"), ("上年", "本年", "本年", "上年"),
+     (("parent", 2019), ("parent", 2020), ("consolidated", 2020), ("consolidated", 2019))),
+    (("上年", "本年"), ("合并", "母公司", "母公司", "合并"),
+     (("consolidated", 2019), ("parent", 2019), ("parent", 2020), ("consolidated", 2020))),
+])
+def test_stacked_headers_bind_each_column_and_carry_to_continuation(groups, leaves, columns):
+    html = ('<table><tr><th rowspan="2">项目</th><th rowspan="2">附注</th>'
+            + ''.join(f'<th colspan="2">{label}</th>' for label in groups)
+            + '</tr><tr>' + ''.join(f'<th>{label}</th>' for label in leaves) + '</tr>'
+            + '<tr><td>营业收入</td><td>五</td><td>11</td><td>12</td><td>13</td><td>14</td></tr></table>')
+    rows, paths = html_grid(html, "tables/1")
+    first = table(rows, context="合并及母公司利润表\n单位：元")
+    first.metadata["financial_grid"]["cell_paths"] = paths
+    second = table([["营业成本", "六", "21", "22", "23", "24"]], 2, context="", continuation=True)
+    data = parsed(first, second)
+    accessor = MetricsAccessor(data)
+    assert len(data["facts"]) == 8
+    for index, (scope, year) in enumerate(columns):
+        revenue = accessor.get_metric("revenue", scope=scope, year=year)
+        assert revenue["value"] == str(11 + index)
+        source, = revenue["source_cells"]
+        assert source["source_path"] == paths[f"2,{2 + index}"]
+        assert (source["row"], source["col"], source["page"]) == (2, 2 + index, 1)
+        cost = accessor.get_metric("operating_cost", scope=scope, year=year)
+        assert cost["value"] == str(21 + index)
+        source, = cost["source_cells"]
+        assert (source["page"], source["header_page"]) == (2, 1)
+    assert all(f["period"]["kind"] == "duration" for f in data["facts"])
+
+
+def test_mixed_headers_abstain_per_cell_and_keep_raw_evidence():
+    report = parsed(table([
+        ["项目", "2020年末 合并", "2020年末", "2020年末 合并及母公司",
+         "母公司 2019年末/2020年末", "母公司"],
+        ["货币资金", "101", "202", "303", "404", "505"],
+    ], context="合并及公司资产负债表\n单位：元"))
+    assert [(f["raw_value"], f["status"], f["value"]) for f in report["facts"]] == [
+        ("101", "ok", "101"), ("202", "unknown_scope", None),
+        ("303", "unknown_scope", None), ("404", "unknown_period", None),
+        ("505", "unknown_period", None),
+    ]
+    assert [f["evidence"]["col"] for f in report["facts"]] == [1, 2, 3, 4, 5]
+    assert MetricsAccessor(report).get_metric("cash", scope="consolidated")["value"] == "101"
+    assert MetricsAccessor(report).get_metric("cash", scope="parent")["value"] is None
+
+
+@pytest.mark.parametrize(("title", "scope"), [("合并", "consolidated"), ("母公司", "parent")])
+def test_single_scope_title_applies_to_plain_period_columns(title, scope):
+    data = parsed(table([["项目", "附注", "上期发生额", "本期发生额"],
+                         ["营业成本", "十", "123", "234"]], context=f"{title}利润表\n单位：元"))
+    assert [(f["scope"], f["period"]["year"], f["value"]) for f in data["facts"]] == [
+        (scope, 2019, "123"), (scope, 2020, "234")]
+
+
+def test_column_disagrees_with_single_scope_title():
+    data = parsed(table([["项目", "2020年末 合并", "2020年末 母公司"],
+                         ["货币资金", "20", "12"]], context="合并资产负债表\n单位：元"))
+    assert [(f["status"], f["value"]) for f in data["facts"]] == [
+        ("ok", "20"), ("unknown_scope", None)]
+
+
+def test_scoped_duration_requires_an_unambiguous_date_range():
+    data = parsed(table([
+        ["项目", "合并 2020-01-01 至 2020-12-31", "母公司 2020年1月1日或2020年12月31日",
+         "合并 2020年1-12月"],
+        ["营业收入", "10", "20", "30"],
+    ], context="合并及公司利润表\n单位：元"))
+    first, alternative, incomplete = data["facts"]
+    assert (first["scope"], first["period"]["start"], first["period"]["end"], first["value"]) == (
+        "consolidated", "2020-01-01", "2020-12-31", "10")
+    assert all(f["status"] == "unknown_period" and f["value"] is None for f in (alternative, incomplete))
+
+
+def test_opening_header_and_printed_date_must_agree():
+    data = parsed(table([["项目", "母公司 2020年12月31日 期初", "合并 本年期初 2019年12月31日",
+                          "母公司 2019年12月31日 年末余额"], ["货币资金", "11", "22", "33"]],
+                        context="合并及公司资产负债表\n人民币元"))
+    conflict, opening, prior_close = data["facts"]
+    assert (conflict["status"], conflict["period"], conflict["value"]) == ("unknown_period", None, None)
+    for fact, amount in ((opening, "22"), (prior_close, "33")):
+        assert (fact["value"], fact["period"]["end"]) == (amount, "2019-12-31")
+
+
+def test_mixed_summary_cannot_return_ambiguous_scope_as_a_disclosed_amount():
+    data = parsed(table([["项目", "2020年 合并及母公司", "2020年 母公司"],
+                         ["营业收入", "20", "12"]], context="主要会计数据\n单位：元"))
+    assert [(f["scope"], f["status"], f["value"]) for f in data["facts"]] == [
+        ("unknown", "unknown_scope", None), ("parent", "ok", "12")]
+
+
+def test_spanning_date_and_restatement_tiers_keep_distinct_bases():
+    rows, paths = html_grid("""
+        <table><tr><th rowspan="3">项目</th><th>合并</th><th colspan="2">母公司</th></tr>
+        <tr><th rowspan="2">2020年12月31日</th><th colspan="2">2019年12月31日</th></tr>
+        <tr><th>调整前</th><th>调整后</th></tr>
+        <tr><td>货币资金</td><td>30</td><td>10</td><td>12</td></tr></table>""", "t")
+    sheet = table(rows, context="合并及公司资产负债表\n单位：元")
+    sheet.metadata["financial_grid"]["cell_paths"] = paths
+    assert [(f["scope"], f["period"]["end"], f["basis"], f["value"]) for f in parsed(sheet)["facts"]] == [
+        ("consolidated", "2020-12-31", "reported", "30"),
+        ("parent", "2019-12-31", "before", "10"),
+        ("parent", "2019-12-31", "after", "12"),
+    ]
+
+
+def test_neutral_title_uses_printed_column_scope_and_checks_relative_year():
+    data = parsed(table([["项目", "母公司 本期发生额", "合并 本期/上期发生额", "母公司 2019年度 本期"],
+                         ["营业成本", "12", "30", "10"]], context="利润表\n单位：元"))
+    assert [(f["scope"], f["status"], f["value"]) for f in data["facts"]] == [
+        ("parent", "ok", "12"), ("consolidated", "unknown_period", None),
+        ("parent", "unknown_period", None)]
+
+
+def test_continuation_with_new_header_does_not_reuse_previous_column_scopes():
+    first = table([["项目", "2020年末 合并", "2020年末 母公司"], ["货币资金", "20", "12"]],
+                  context="合并及公司资产负债表\n单位：元")
+    second = table([["项目", "2019年末", "2020年末"], ["存货", "300", "400"]],
+                   page=2, context="", continuation=True)
+    stock = [f for f in parsed(first, second)["facts"] if f["metric_key"] == "inventories"]
+    assert [(f["status"], f["value"], f["evidence"]["header_page"]) for f in stock] == [
+        ("unknown_scope", None, 2), ("unknown_scope", None, 2)]

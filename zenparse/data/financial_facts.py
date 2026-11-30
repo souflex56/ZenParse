@@ -46,18 +46,32 @@ for _metric, _variants in STANDARD_SUBJECT_MAPPING.items():
         LABELS.setdefault(_subject, ("subject:" + _subject, _statement))
 
 TITLE_RE = re.compile(r"^(?:(?:第?[零一二三四五六七八九十百\d]+[节章节、.])|(?:\([一二三四五六七八九十\d]+\)))*"
-                      r"(合并|母公司)?(资产负债表|利润表|现金流量表|(?:近三年)?主要会计数据(?:和财务指标)?|主要财务指标)(?:\(续\)|续表)?$")
+                      r"(合并[及和](?:母公司|公司)|合并|母公司)?"
+                      r"(资产负债表|利润表|现金流量表|(?:近三年)?主要会计数据(?:和财务指标)?|主要财务指标)"
+                      r"(?:\(续\)|续表|[-—]续)?$")
 STATEMENTS = {"资产负债表": "balance_sheet", "利润表": "income_statement", "现金流量表": "cash_flow"}
 SCOPE = {"合并": "consolidated", "母公司": "parent"}
+SCOPE_HINT = re.compile(r"合并|公司|集团")
 SCALES = {"元": 1, "千元": 1000, "万元": 10000, "百万元": 1000000, "亿元": 100000000}
 UNIT_RE = re.compile(r"单位[:：]?\s*(?:人民币)?(百万元|千元|万元|亿元|元)(?![/股])")
+RMB_UNIT_LINE = re.compile(r"人民币(百万元|千元|万元|亿元|元)")
 CELL_SCALE = re.compile(r"(百万元|千元|万元|亿元|元)$")
 CURRENCY_RE = re.compile(r"币种[:：]?\s*([\u4e00-\u9fffA-Za-z]+)")
 NUMBER_RE = re.compile(r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
 MISSING = {"", "-", "--", "—", "——", "–", "/", "不适用", "N/A"}
 HEADER_RE = re.compile(r"(?:19|20)\d{2}|期末|期初|年初|年末|本期|上期|上年|本年|同比")
 YEAR_RE = re.compile(r"(?:19|20)\d{2}")
-DATE_RE = re.compile(r"((?:19|20)\d{2})[年.\-/](\d{1,2})[月.\-/](\d{1,2})日?")
+DATE_RE = re.compile(r"(?:19|20)\d{2}(?:年\d{1,2}月\d{1,2}日?|(?P<sep>[./-])\d{1,2}(?P=sep)\d{1,2})(?!\d)")
+RANGE_SEPARATOR = re.compile(r"(?:至|到|[-—–~])")
+# Strip only printed header components before interpreting a scope label. A
+# substring such as 母公司 in a company name is not itself a reporting scope.
+COLUMN_QUALIFIER = re.compile(
+    DATE_RE.pattern + r"|(?:19|20)\d{2}(?:年[度初末]?)?"
+    r"|上年同期|本期|上期|本年|上年|期末|年末|期初|年初|发生额|余额|金额|调整[前后]|重述[前后]"
+    r"|口径|同比|增减|增长|百分点|率|[()/、:._%]|" + RANGE_SEPARATOR.pattern
+)
+HEADER_STUBS = {"项目", "科目", "主要会计数据", "主要财务指标", "指标"}
+BASIS_LABELS = {"调整前", "调整后", "重述前", "重述后"}
 
 
 def _digest(*parts):
@@ -86,7 +100,8 @@ def _title(lines):
         match = TITLE_RE.fullmatch(compact(text))
         if match:
             scope, name = match.groups()
-            return {"statement": STATEMENTS.get(name, "summary"), "scope": SCOPE.get(scope, "unknown"),
+            table_scope = SCOPE.get(scope, "mixed") if scope else "unknown"
+            return {"statement": STATEMENTS.get(name, "summary"), "scope": table_scope,
                     "title": str(text).strip(), "title_page": page}
     return None
 
@@ -98,12 +113,15 @@ def _unit(lines):
     scale = None
     for page, text in reversed(lines):
         norm = unicodedata.normalize("NFKC", text)
+        rmb_unit = RMB_UNIT_LINE.fullmatch(compact(text))
         if declaration is None:
             match = CURRENCY_RE.search(norm)
             if match:
                 declaration = (currencies.get(match[1]), page, text)
+            elif rmb_unit:
+                declaration = ("CNY", page, text)
         if scale is None:
-            match = UNIT_RE.search(compact(text))
+            match = rmb_unit or UNIT_RE.search(compact(text))
             if match:
                 scale = (match[1], page, text)
         if TITLE_RE.fullmatch(compact(text)):
@@ -140,45 +158,77 @@ def _amount(raw, unit, percent):
 def _period(header, fiscal_year, statement, report):
     text = compact(header)
     years = set(YEAR_RE.findall(text))
-    if len(years) > 1:
+    prior = bool(re.search(r"上年|上期", text))
+    current = bool(re.search(r"本年|本期", text))
+    opening = bool(re.search(r"年初|期初", text))
+    closing = bool(re.search(r"年末|期末", text))
+    if len(years) > 1 or (prior and current) or (opening and closing):
         return None
+    relative_year = int(fiscal_year) - int(prior) if fiscal_year and (current or prior) else None
     if years:
         year = int(next(iter(years)))
-    elif fiscal_year and re.search(r"上年|上期", text):
-        year = int(fiscal_year) - 1
-    elif fiscal_year and re.search(r"本期|本年|期末|年末|期初|年初|同比", text):
+    elif relative_year is not None:
+        year = relative_year
+    elif fiscal_year and (opening or closing or "同比" in text):
         year = int(fiscal_year)
     else:
         return None
-    exact_dates = DATE_RE.findall(text)
+    exact_dates = list(DATE_RE.finditer(text))
     instant = statement == "balance_sheet"
     # Calendar-year Chinese issuers. Restrict implicit period boundaries to the
     # annual-report cohort. Ambiguous interim or standalone-quarter data abstain.
     report_type = str(report.get("report_type") or report.get("filename") or "")
+    interim = re.search(r"季度|季报|半年度|半年报|interim|quarter|Q[1-4]", report_type + text, re.I)
     start = None
     if exact_dates:
         try:
-            dates = [date(int(y), int(m), int(d)).isoformat() for y, m, d in exact_dates]
+            dates = [date(*map(int, re.findall(r"\d+", match[0]))).isoformat() for match in exact_dates]
         except ValueError:
             return None
         if instant and len(dates) == 1:
             end = dates[0]
-        elif not instant and len(dates) == 2 and dates[0] <= dates[1]:
+            if (opening or closing) and not interim:
+                # Compare an independent year/relative boundary with the
+                # printed date. An opening balance may cite prior year-end.
+                year_label = YEAR_RE.search(DATE_RE.sub("", text))
+                boundary_year = int(year_label[0]) if year_label else relative_year
+                if boundary_year is None and year == fiscal_year:
+                    boundary_year = year
+                if boundary_year is not None:
+                    boundaries = ({f"{boundary_year}-01-01", f"{boundary_year - 1}-12-31"} if opening
+                                  else {f"{boundary_year}-12-31"})
+                    if end not in boundaries:
+                        return None
+        elif (not instant and len(dates) == 2 and dates[0] <= dates[1]
+              and RANGE_SEPARATOR.fullmatch(text[exact_dates[0].end():exact_dates[1].start()])):
             start, end = dates
         else:
             return None
     else:
-        if re.search(r"季度|季报|半年度|半年报|interim|quarter", report_type + text, re.I):
+        if interim or re.search(r"\d月|(?:19|20)\d{2}[./-]\d", text):
             return None
-        if re.search(r"\d月|Q[1-4]", text, re.I):
-            return None
-        opening = bool(re.search(r"年初|期初", text))
         if opening and not instant:
             return None
         end = f"{year}-01-01" if opening else f"{year}-12-31"
         if not instant:
             start = f"{year}-01-01"
+    if relative_year is not None:
+        if year != relative_year and not (instant and opening and end == f"{relative_year - 1}-12-31"):
+            return None
     return {"kind": "instant" if instant else "duration", "year": year, "end": end, "start": start}
+
+
+def _column_scope(header, table_scope):
+    text = compact(header)
+    if not SCOPE_HINT.search(text):
+        return "unknown" if table_scope == "mixed" else table_scope
+    labels = set(COLUMN_QUALIFIER.sub(" ", text).split())
+    if len(labels) != 1:
+        return "unknown"
+    scope = SCOPE.get(labels.pop(), "unknown")
+    if table_scope in SCOPE.values() and table_scope != scope:
+        return "unknown"
+    return scope
 
 
 def _role(header):
@@ -187,14 +237,20 @@ def _role(header):
         return "percentage_points"
     if re.search(r"同比|增减|增长", text):
         return "percent" if "%" in text or "率" in text else "unknown"
-    if HEADER_RE.search(text):
+    if HEADER_RE.search(text) or _column_scope(header, "unknown") in SCOPE.values():
         return "amount"
     return None
 
 
 def _header_row(row):
-    return len(row) > 1 and (compact(row[0]) in {"项目", "科目", "主要会计数据", "主要财务指标", "指标", ""}
-                             and any(_role(x) for x in row[1:]))
+    if len(row) < 2:
+        return False
+    stub = compact(row[0])
+    if stub in HEADER_STUBS:
+        # Even an unresolved replacement header ends the previous schema.
+        return any(compact(cell) for cell in row[1:])
+    return not stub and any(_role(cell) or SCOPE_HINT.search(compact(cell)) or compact(cell) in BASIS_LABELS
+                            for cell in row[1:])
 
 
 def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
@@ -204,15 +260,26 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
     fiscal_year = report.get("fiscal_year")
     source_cells = grid.get("cell_paths", {})
     address_counts = Counter(source_cells.values())
+    last_header_row = None
     for r, row in enumerate(rows):
         if not row:
             continue
         if _header_row(row):
-            headers, header_page = list(row), elem.page_number
-            continue
-        if headers and any(compact(c) in {"调整前", "调整后", "重述前", "重述后"} for c in row):
-            headers = [" ".join(filter(None, [str(h or ""), str(c or "")])).strip()
-                       for h, c in zip(headers, row)]
+            # A continuation can open with only the restatement tier of the
+            # carried header. A new scope/date header replaces it.
+            carried_basis = (r == 0 and len(headers) == len(row) and
+                             {compact(c) for c in row[1:] if compact(c)} <= BASIS_LABELS)
+            if (last_header_row == r - 1 or carried_basis) and len(headers) == len(row):
+                # html_grid has already expanded physical row/column spans.
+                # Combine tiers only within the same logical column.
+                previous_tier = headers if carried_basis else rows[last_header_row]
+                headers = [h if not compact(c) or compact(c) == compact(previous) else f"{h} {c}".strip()
+                           for h, c, previous in zip(headers, row, previous_tier)]
+            else:
+                headers = [str(c or "") for c in row]
+            last_header_row = r
+            if not carried_basis:
+                header_page = elem.page_number
             continue
         subject = subject_label(row[0])
         entry = LABELS.get(subject)
@@ -235,6 +302,7 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
                 continue
             period_header = "本期" if change_column and not YEAR_RE.search(compact(header)) else header
             period = _period(period_header, fiscal_year, family, report)
+            scope = _column_scope(header, ctx["scope"])
             cell_unit, token = ctx, raw
             if role == "amount":
                 # A unit printed on a cell or its row label is more specific
@@ -255,7 +323,9 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
             value, status, quantum = _amount(token, cell_unit, role != "amount")
             if period is None and status == "ok":
                 value, status = None, "unknown_period"
-            if ctx["scope"] == "unknown" and ctx["statement"] != "summary" and status == "ok":
+            plain_summary = (ctx["statement"] == "summary" and ctx["scope"] == "unknown"
+                             and not any(SCOPE_HINT.search(compact(h)) for h in headers[1:]))
+            if scope == "unknown" and not plain_summary and status == "ok":
                 value, status = None, "unknown_scope"
             address = f"{r},{c}"
             path = source_cells.get(address)
@@ -284,11 +354,11 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
             evidence["artifact_id"] = elem.metadata.get("artifact_id")
             evidence["evidence_id"] = _evidence_id(report, elem, table_id, r, c)
             evidence["backend"] = elem.metadata.get("source_backend")
-            fact_id = _digest(evidence["evidence_id"], key, ctx["statement"], ctx["scope"], period,
+            fact_id = _digest(evidence["evidence_id"], key, ctx["statement"], scope, period,
                               basis, role, unit, multiplier)
             fact = {"fact_id": fact_id, "doc_id": report["doc_id"],
                     "metric_key": key, "subject": subject, "raw_subject": row[0], "statement": ctx["statement"],
-                    "scope": ctx["scope"], "period": period, "comparison": comparison, "basis": basis,
+                    "scope": scope, "period": period, "comparison": comparison, "basis": basis,
                     "statement_role": "standards_transition" if ctx.get("transition") else ctx["statement"],
                     "raw_value": raw, "value": value, "value_kind": role, "unit": unit,
                     "raw_unit": raw_unit, "multiplier": multiplier, "quantum": quantum,
