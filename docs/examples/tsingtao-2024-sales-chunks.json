@@ -1,14 +1,336 @@
 {
+  "source": "2025-03-31__青岛啤酒股份有限公司__600600__青岛啤酒__2024年__年度报告.pdf",
+  "sources": {
+    "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d": {
+      "id": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+      "display_name": "2025-03-31__青岛啤酒股份有限公司__600600__青岛啤酒__2024年__年度报告.pdf",
+      "sha256": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d"
+    }
+  },
   "parents": [
     {
+      "chunk_id": "a92242a0",
+      "content": "五、报告期内主要经营情况\n\n2024 年公司共实现产品销量 753.8 万千升，实现营业收入人民币 321.38 亿元，实现归属于上市公司股东的净利润人民币 43.45 亿元，实现归属于上市公司股东的扣除非经常性损益的净利润人民币 39.51 亿元。",
       "chunk_type": "text_group",
+      "parent_id": "0f7e81b8",
+      "child_ids": [
+        "5261ac46"
+      ],
+      "sibling_ids": [],
+      "position": 0,
+      "start_char": 0,
+      "end_char": 125,
       "page_number": 9,
-      "content": "五、报告期内主要经营情况\n\n2024 年公司共实现产品销量 753.8 万千升，实现营业收入人民币 321.38 亿元，实现归属于上市公司股东的净利润人民币 43.45 亿元，实现归属于上市公司股东的扣除非经常性损益的净利润人民币 39.51 亿元。"
+      "bbox": [
+        0.102,
+        0.48,
+        0.852,
+        0.553
+      ],
+      "element_type": "subtitle",
+      "extraction_confidence": 1.0,
+      "is_table": false,
+      "table_structure_preserved": false,
+      "table_metadata": null,
+      "metadata": {
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [
+          9
+        ],
+        "extraction_method": "semantic_group",
+        "processing_timestamp": "2026-11-30T23:21:13.748423",
+        "report_type": "financial_report",
+        "fiscal_year": 2024,
+        "fiscal_quarter": null,
+        "company_code": "600600",
+        "company_name": "青岛啤酒股份有限公司",
+        "industry": null,
+        "section_level": 2,
+        "section_path": [
+          "第一节 释义....4  第二节 公司简介和主要财务指标....4  第三节 管理层讨论与分析....8  第四节 公司治理....27  第五节 环境与社会责任....43  第六节 重要事项....54  第七节 股份变动及股东情况....69  第八节 优先股相关情况....77  第九节 债券相关情况....77  第十节 财务报告....77",
+          "五、 报告期内主要经营情况"
+        ],
+        "section_title": "五、 报告期内主要经营情况",
+        "is_complete_section": true,
+        "char_count": 125,
+        "word_count": 11,
+        "sentence_count": 5,
+        "chinese_char_count": 84,
+        "readability_score": 0.0,
+        "information_density": 0.8800000000000001,
+        "coherence_score": 0.47,
+        "standards_profile_summary": {}
+      },
+      "quality_score": 0.6438,
+      "relevance_score": 1.0,
+      "keywords": [
+        "收入",
+        "利润",
+        "经营"
+      ],
+      "entities": [],
+      "topics": [
+        "其他"
+      ],
+      "contains_financial_data": true,
+      "financial_indicators": [
+        "收入",
+        "利润",
+        "营业收入",
+        "净利润",
+        "营业",
+        "经营",
+        "股东",
+        "报告"
+      ]
     },
     {
+      "chunk_id": "fca5e733",
+      "content": "### (2). 产销量情况分析表\n\n| 主要产品 | 单位 | 生产量 | 销售量 | 库存量 | 生产量比上年增减（%） | 销售量比上年增减（%） | 库存量比上年增减（%） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 啤酒 | 万千升 | 723 | 754 | 52 | -2.39 | -5.85 | 0.78 |",
       "chunk_type": "table_group",
+      "parent_id": "5987aaab",
+      "child_ids": [
+        "4c3799a1"
+      ],
+      "sibling_ids": [],
+      "position": 0,
+      "start_char": 0,
+      "end_char": 195,
       "page_number": 11,
-      "content": "### (2). 产销量情况分析表\n\n| 主要产品 | 单位 | 生产量 | 销售量 | 库存量 | 生产量比上年增减（%） | 销售量比上年增减（%） | 库存量比上年增减（%） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 啤酒 | 万千升 | 723 | 754 | 52 | -2.39 | -5.85 | 0.78 |"
+      "bbox": [
+        0.096,
+        0.838,
+        0.859,
+        0.89
+      ],
+      "element_type": "table",
+      "extraction_confidence": 1.0,
+      "is_table": true,
+      "table_structure_preserved": true,
+      "table_metadata": {
+        "table_dimensions": "2x8",
+        "has_header": true,
+        "table_type": "other",
+        "numeric_summary": {
+          "total_values": 6,
+          "numeric_values": 6,
+          "min_value": -5.85,
+          "max_value": 754.0,
+          "has_negative_values": true,
+          "has_percentage": true,
+          "currency_detected": false
+        },
+        "high_value": true,
+        "extraction_confidence": 1.0,
+        "row_count": 2,
+        "column_count": 8,
+        "contains_financial_data": true,
+        "accounting_items": [],
+        "time_periods": [],
+        "bbox_estimated": false,
+        "source_table": null,
+        "bbox_space": null,
+        "fact_ids": [],
+        "evidence_ids": []
+      },
+      "metadata": {
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [
+          11
+        ],
+        "extraction_method": "table_group",
+        "processing_timestamp": "2026-11-30T23:21:13.592251",
+        "report_type": "financial_report",
+        "fiscal_year": 2024,
+        "fiscal_quarter": null,
+        "company_code": "600600",
+        "company_name": "青岛啤酒股份有限公司",
+        "industry": null,
+        "section_level": 3,
+        "section_path": [
+          "第一节 释义....4  第二节 公司简介和主要财务指标....4  第三节 管理层讨论与分析....8  第四节 公司治理....27  第五节 环境与社会责任....43  第六节 重要事项....54  第七节 股份变动及股东情况....69  第八节 优先股相关情况....77  第九节 债券相关情况....77  第十节 财务报告....77",
+          "五、 报告期内主要经营情况",
+          "(一) 主营业务分析"
+        ],
+        "section_title": "(一) 主营业务分析",
+        "is_complete_section": false,
+        "char_count": 195,
+        "word_count": 54,
+        "sentence_count": 4,
+        "chinese_char_count": 52,
+        "readability_score": 0.0,
+        "information_density": 0.0,
+        "coherence_score": 0.39,
+        "standards_profile_summary": {}
+      },
+      "quality_score": 0.91,
+      "relevance_score": 1.0,
+      "keywords": [],
+      "entities": [],
+      "topics": [],
+      "contains_financial_data": true,
+      "financial_indicators": []
+    }
+  ],
+  "children": [
+    {
+      "chunk_id": "5261ac46",
+      "content": "五、报告期内主要经营情况\n\n2024 年公司共实现产品销量 753.8 万千升，实现营业收入人民币 321.38 亿元，实现归属于上市公司股东的净利润人民币 43.45 亿元，实现归属于上市公司股东的扣除非经常性损益的净利润人民币 39.51 亿元。",
+      "chunk_type": "child",
+      "parent_id": "a92242a0",
+      "child_ids": [],
+      "sibling_ids": [],
+      "position": 0,
+      "start_char": 0,
+      "end_char": 125,
+      "page_number": 9,
+      "bbox": [
+        0.103,
+        0.48,
+        0.323,
+        0.496
+      ],
+      "element_type": "subtitle",
+      "extraction_confidence": 1.0,
+      "is_table": false,
+      "table_structure_preserved": false,
+      "table_metadata": null,
+      "metadata": {
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [
+          9
+        ],
+        "extraction_method": "text_semantic",
+        "processing_timestamp": "2026-11-30T23:21:13.748586",
+        "report_type": "年度报告",
+        "fiscal_year": 2024,
+        "fiscal_quarter": null,
+        "company_code": "600600",
+        "company_name": "青岛啤酒股份有限公司",
+        "industry": null,
+        "section_level": 2,
+        "section_path": [
+          "第一节 释义....4  第二节 公司简介和主要财务指标....4  第三节 管理层讨论与分析....8  第四节 公司治理....27  第五节 环境与社会责任....43  第六节 重要事项....54  第七节 股份变动及股东情况....69  第八节 优先股相关情况....77  第九节 债券相关情况....77  第十节 财务报告....77",
+          "五、 报告期内主要经营情况"
+        ],
+        "section_title": "五、 报告期内主要经营情况",
+        "is_complete_section": false,
+        "char_count": 125,
+        "word_count": 11,
+        "sentence_count": 5,
+        "chinese_char_count": 84,
+        "readability_score": 0.0,
+        "information_density": 0.8800000000000001,
+        "coherence_score": 0.47,
+        "standards_profile_summary": {}
+      },
+      "quality_score": 0.6438,
+      "relevance_score": 1.0,
+      "keywords": [
+        "收入",
+        "利润",
+        "经营"
+      ],
+      "entities": [],
+      "topics": [
+        "其他"
+      ],
+      "contains_financial_data": true,
+      "financial_indicators": [
+        "收入",
+        "利润",
+        "营业收入",
+        "净利润",
+        "营业",
+        "经营",
+        "股东",
+        "报告"
+      ]
+    },
+    {
+      "chunk_id": "4c3799a1",
+      "content": "【标题】(2). 产销量情况分析表\n\n【表格内容】\n主要产品 | 单位 | 生产量 | 销售量 | 库存量 | 生产量比上年增减（%） | 销售量比上年增减（%） | 库存量比上年增减（%）\n啤酒 | 万千升 | 723 | 754 | 52 | -2.39 | -5.85 | 0.78",
+      "chunk_type": "table_group",
+      "parent_id": "fca5e733",
+      "child_ids": [],
+      "sibling_ids": [],
+      "position": 0,
+      "start_char": 0,
+      "end_char": 144,
+      "page_number": 11,
+      "bbox": [
+        0.096,
+        0.838,
+        0.859,
+        0.89
+      ],
+      "element_type": "table",
+      "extraction_confidence": 1.0,
+      "is_table": true,
+      "table_structure_preserved": true,
+      "table_metadata": {
+        "table_dimensions": "2x8",
+        "has_header": true,
+        "table_type": "other",
+        "numeric_summary": {
+          "total_values": 6,
+          "numeric_values": 6,
+          "min_value": -5.85,
+          "max_value": 754.0,
+          "has_negative_values": true,
+          "has_percentage": true,
+          "currency_detected": false
+        },
+        "high_value": true,
+        "extraction_confidence": 1.0,
+        "row_count": 2,
+        "column_count": 8,
+        "contains_financial_data": false,
+        "accounting_items": [],
+        "time_periods": [],
+        "bbox_estimated": false,
+        "source_table": null,
+        "bbox_space": null,
+        "fact_ids": [],
+        "evidence_ids": []
+      },
+      "metadata": {
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [
+          11
+        ],
+        "extraction_method": "table_group",
+        "processing_timestamp": "2026-11-30T23:21:13.592451",
+        "report_type": "年度报告",
+        "fiscal_year": 2024,
+        "fiscal_quarter": null,
+        "company_code": "600600",
+        "company_name": "青岛啤酒股份有限公司",
+        "industry": null,
+        "section_level": 3,
+        "section_path": [
+          "第一节 释义....4  第二节 公司简介和主要财务指标....4  第三节 管理层讨论与分析....8  第四节 公司治理....27  第五节 环境与社会责任....43  第六节 重要事项....54  第七节 股份变动及股东情况....69  第八节 优先股相关情况....77  第九节 债券相关情况....77  第十节 财务报告....77",
+          "五、 报告期内主要经营情况",
+          "(一) 主营业务分析"
+        ],
+        "section_title": "(一) 主营业务分析",
+        "is_complete_section": false,
+        "char_count": 144,
+        "word_count": 33,
+        "sentence_count": 4,
+        "chinese_char_count": 58,
+        "readability_score": 0.0,
+        "information_density": 0.0,
+        "coherence_score": 0.3,
+        "standards_profile_summary": {}
+      },
+      "quality_score": 0.91,
+      "relevance_score": 1.0,
+      "keywords": [],
+      "entities": [],
+      "topics": [],
+      "contains_financial_data": false,
+      "financial_indicators": []
     }
   ]
 }

@@ -4,29 +4,37 @@ ZenParse 是一款专为 A 股上市公司财报 PDF 设计的分块工具。它
 
 ## 看一个分块示例
 
-**青岛啤酒 2024 年卖了多少啤酒？** 年报在两处给出了答案。下面把原 PDF 的局部截图和 ZenParse 生成的分块放在一起看。
+下面用青岛啤酒 2024 年年报展示同一份 PDF 怎样生成正文块和表格块。每张图都是年报原页的局部截图，图下是 ZenParse 这次运行实际写入父块的完整 `content`。
 
-**第 9 页 · 正文块**
+**输入 · PDF 第 9 页，经营情况段落**
 
 ![青岛啤酒年报第 9 页局部，经营情况段落披露全年销量为 753.8 万千升](docs/examples/tsingtao-2024-sales-text.png)
 
-下面的正文块节选同时保留了小节标题和披露销量的那句话。
+**输出 · 正文父块 `a92242a0` 的完整文本**
 
 > 五、报告期内主要经营情况
 >
-> 2024 年公司共实现产品销量 753.8 万千升，……
+> 2024 年公司共实现产品销量 753.8 万千升，实现营业收入人民币 321.38 亿元，实现归属于上市公司股东的净利润人民币 43.45 亿元，实现归属于上市公司股东的扣除非经常性损益的净利润人民币 39.51 亿元。
 
-**第 11 页 · 表格块**
+这一段和小节标题一起存入了正文父块。因为内容较短，本次生成的唯一子块 `5261ac46` 也保留了这段全文。检索命中子块后，可以通过它的 `parent_id` 找回父块，通过 `metadata.page_numbers` 回到第 9 页核对。
 
-![青岛啤酒年报第 11 页局部，产销量情况分析表列有产品、单位、生产量、销售量和库存量](docs/examples/tsingtao-2024-sales-table.png)
+**输入 · PDF 第 11 页，产销量表**
 
-表格块保留了表名“产销量情况分析表”和各列的对应关系。下面是输出中的前五列。
+![青岛啤酒年报第 11 页局部，产销量情况分析表的八列表头和啤酒数据行](docs/examples/tsingtao-2024-sales-table.png)
 
-| 主要产品 | 单位 | 生产量 | 销售量 | 库存量 |
-| --- | --- | ---: | ---: | ---: |
-| 啤酒 | 万千升 | 723 | 754 | 52 |
+**输出 · 表格父块 `fca5e733` 的完整 Markdown 源码**
 
-沿“销售量”列就能读出 **754 万千升**。原表按整数列示，正文则保留一位小数，写作 **753.8 万千升**。[查看两个分块的页码和完整内容（JSON）](docs/examples/tsingtao-2024-sales-chunks.json) · [查看青岛啤酒 2024 年年报原文（PDF）](https://static.cninfo.com.cn/finalpage/2025-03-31/1222962014.PDF#page=9)
+```markdown
+### (2). 产销量情况分析表
+
+| 主要产品 | 单位 | 生产量 | 销售量 | 库存量 | 生产量比上年增减（%） | 销售量比上年增减（%） | 库存量比上年增减（%） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 啤酒 | 万千升 | 723 | 754 | 52 | -2.39 | -5.85 | 0.78 |
+```
+
+表格父块用 Markdown 保存表名、表头和整行数据。`|` 分隔单元格，所以“万千升”对应“单位”，`754` 对应“销售量”。第 9 页的正文写的是 `753.8`，第 11 页的表格列的是 `754`，两个块各自保留了原页的数字。
+
+[查看这两个父块和各自子块的完整 JSON](docs/examples/tsingtao-2024-sales-chunks.json) · [读懂其中的字段](#输出结果说明) · [查看年报原件（PDF）](https://static.cninfo.com.cn/finalpage/2025-03-31/1222962014.PDF#page=9)
 
 ## 适用场景
 
@@ -340,88 +348,51 @@ table_extraction:
 
 ## 输出结果说明
 
-每个 PDF 会对应一个 JSON 文件，例如：
+默认运行 `runner.py` 时，每份 PDF 生成一个 `*_chunks.json` 文件。`parents` 和 `children` 分别保存父块和子块，`sources` 登记来源文件，`overview` 汇总分块数量、质量分布和父块预览。上面的青岛啤酒示例使用 `process_report()` 重放 MinerU 缓存，也会返回父子块，并以 PDF 的 SHA-256 作为 `source_ref`。
 
-```text
-output/2020-01-21__...__年度报告_chunks.json
-```
-
-结构大致如下（简化示意）：
+**以第 9 页为例**，下面从真实 JSON 中选出与定位、检索和筛选有关的字段。这对父子块的 `content` 相同，全文见上方第 9 页示例。下载的 JSON 节选了这两组父子块，保留每条记录的全部字段和本次运行的 ID。[打开青岛啤酒分块 JSON](docs/examples/tsingtao-2024-sales-chunks.json)
 
 ```json
 {
-  "source": "xxx.pdf",
-  "sources": {
-    "src-xxxxx": {
-      "id": "src-xxxxx",
-      "relative_path": "input/pdfs/xxx.pdf",
-      "display_name": "xxx.pdf",
-      "absolute_path_hash": "b03d552430c51c146201a6d98b18eb25"
-    }
-  },
-  "overview": {
-    "source_file": "xxx.pdf",
-    "counts": {
-      "parents": 12,
-      "children": 48,
-      "table_groups": 5,
-      "pages": [[1, 20]],
-      "page_count": 20
-    },
-    "quality": {
-      "high": 30,
-      "medium": 20,
-      "low": 10
-    },
-    "avg_child_per_parent": 4.0,
-    "parent_previews": [
-      {
-        "chunk_id": "abcd1234",
-        "chars": 3500,
-        "preview": "本公司董事会、监事会及全体董事、监事、高级管理人员保证本报告内容真实、准确、完整...",
-        "page_numbers": [1, 2],
-        "child_count": 4
-      }
-    ]
-  },
   "parents": [
     {
-      "chunk_id": "abcd1234",
-      "content": "……",
+      "chunk_id": "a92242a0",
       "chunk_type": "text_group",
-      "child_ids": ["efgh5678", "..."],
-      "metadata": {
-        "source_ref": "src-xxxxx",
-        "page_numbers": [1, 2],
-        "char_count": 3521,
-        "report_type": "annual_report",
-        "fiscal_year": 2019
-      },
+      "child_ids": ["5261ac46"],
       "contains_financial_data": true,
-      "financial_indicators": ["营业收入", "净利润"],
-      "quality_score": 0.87
+      "financial_indicators": ["收入", "利润", "营业收入", "净利润", "营业", "经营", "股东", "报告"],
+      "quality_score": 0.6438,
+      "metadata": {
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [9],
+        "char_count": 125,
+        "report_type": "financial_report",
+        "fiscal_year": 2024
+      }
     }
   ],
   "children": [
     {
-      "chunk_id": "efgh5678",
-      "parent_id": "abcd1234",
-      "content": "……",
+      "chunk_id": "5261ac46",
+      "parent_id": "a92242a0",
       "start_char": 0,
-      "end_char": 1200,
-      "page_number": 1,
+      "end_char": 125,
+      "page_number": 9,
+      "contains_financial_data": true,
       "metadata": {
-        "source_ref": "src-xxxxx",
-        "page_numbers": [1]
-      },
-      "contains_financial_data": true
+        "source_ref": "30587da5c430903d58bf32d0d554f587987f227f960c45bc0b16daf6a2f2f83d",
+        "page_numbers": [9],
+        "report_type": "年度报告",
+        "fiscal_year": 2024
+      }
     }
   ]
 }
 ```
 
-可以直接把 `parents` 和 `children` 用于向量化，`parent_id` / `child_ids` 则用于做父子联动召回。  
-表格相关内容会以 `chunk_type="table_group"` 的形式出现在分块中，同时在 `overview.counts.table_groups` 中统计表格组数量。
+- **找上下文**　子块的 `parent_id` 指向父块的 `chunk_id`，父块的 `child_ids` 列出它的子块。这里的子块从字符 0 到 125（末端不含），覆盖整个 125 字符的正文块。
+- **回到原文**　用 `metadata.source_ref` 在 `sources` 里找到 PDF，再用 `metadata.page_numbers` 定位到第 9 页。`fiscal_year` 记录报告财年。
+- **筛选分块**　`contains_financial_data` 标记块内含有财务内容，`financial_indicators` 列出识别到的词，例如“营业收入”和“净利润”。`quality_score` 是用于筛选分块的启发式评分。
 
 ---
 
