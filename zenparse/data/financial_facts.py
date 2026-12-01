@@ -336,7 +336,7 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
             bbox = grid.get("cell_bboxes", {}).get(address)
             page = elem.page_number
             evidence = {"page": page, "table_id": table_id, "row": r, "col": c, "bbox": bbox or elem.bbox,
-                        "granularity": "cell" if bbox else ("table" if elem.bbox else "logical_cell"),
+                        "granularity": grid.get("bbox_granularity", "cell") if bbox else ("table" if elem.bbox else "logical_cell"),
                         "bbox_space": elem.metadata.get("bbox_space"), "source_path": path or elem.metadata.get("source_path"),
                         "table_title": ctx["title"], "title_page": ctx["title_page"], "header": header,
                         "header_page": header_page, "unit_page": cell_unit.get("unit_page"), "unit_text": cell_unit.get("unit_text"),
@@ -365,6 +365,24 @@ def _table_facts(rows, grid, elem, ctx, report, table_id, inherited_headers):
                     "status": status, "evidence": evidence}
             facts.append(fact)
     return facts, headers, header_page
+
+
+def _repeated_masthead(elem, last_seen):
+    """A tagged page header with stable text and position on consecutive pages."""
+    kind = getattr(elem.element_type, "value", elem.element_type)
+    if (kind != "header" or elem.metadata.get("bbox_space") != "normalized_top_left"
+            or not elem.bbox or elem.bbox[3] > 0.12):
+        return False
+    text = compact(elem.content)
+    # A heading about the financial context still separates tables even when
+    # a layout backend erroneously tags it as page furniture.
+    if (not text or HEADER_RE.search(text) or text in LABELS
+            or re.search(r"附注|报表|资产负债表|利润表|现金流量表|合并|母公司|费用|单位|币种|重述|调整", text)):
+        return False
+    previous = last_seen.get(text)
+    last_seen[text] = (elem.page_number, elem.bbox)
+    return (previous is not None and previous[0] == elem.page_number - 1
+            and max(abs(a - b) for a, b in zip(previous[1], elem.bbox)) <= 0.01)
 
 
 def _physical_continuation(previous, elem, rows, context):
@@ -401,16 +419,18 @@ def extract_financial_report(elements, report):
     """Extract source observations. Physical pages are one-based and grid addresses zero-based."""
     facts: List[FinancialFact] = []
     lines = []
+    mastheads = {}
     previous = None
     for index, elem in enumerate(elements):
         page = elem.page_number
-        lines = [(p, s) for p, s in lines if 0 <= page - p <= 1]
+        lines = [line for line in lines if 0 <= page - line[0] <= 1]
         grid = elem.metadata.get("financial_grid")
         if not grid:
             if getattr(elem.element_type, "value", elem.element_type) == "table":
                 previous, lines = None, []
             else:
-                lines.extend((page, s) for s in elem.content.splitlines() if s.strip())
+                masthead_bottom = elem.bbox[3] if _repeated_masthead(elem, mastheads) else None
+                lines.extend((page, s, masthead_bottom) for s in elem.content.splitlines() if s.strip())
             continue
         rows = grid.get("rows") or []
         extras = [(page, s) for k in ("context", "caption") for s in str(grid.get(k) or "").splitlines() if s.strip()]
@@ -420,8 +440,9 @@ def extract_financial_report(elements, report):
                 break
             preamble.extend((page, str(c)) for c in row if compact(c))
         # Prefer the actual preceding text page over its context copy.
-        known = {compact(s) for _, s in lines}
-        surrounding = lines + [(p, s) for p, s in extras if compact(s) not in known]
+        known = {compact(s) for _, s, _ in lines}
+        extra_lines = [(p, s) for p, s in extras if compact(s) not in known]
+        surrounding = [(p, s) for p, s, _ in lines] + extra_lines
         local = surrounding + preamble
         ctx = _title(local)
         if not ctx and rows and compact(rows[0][0] if rows[0] else "") == "主要会计数据":
@@ -430,8 +451,11 @@ def extract_financial_report(elements, report):
         continuation = None
         if previous and grid.get("continuation") and page in (previous["page"], previous["page"] + 1):
             continuation = "upstream"
-        elif not ctx and _physical_continuation(previous, elem, rows, surrounding):
-            continuation = "physical_and_semantic"
+        elif not ctx:
+            intervening = [(p, s) for p, s, bottom in lines
+                           if bottom is None or p != page or not elem.bbox or bottom > elem.bbox[1]] + extra_lines
+            if _physical_continuation(previous, elem, rows, intervening):
+                continuation = "physical_and_semantic"
         if continuation and (not ctx or (ctx["statement"], ctx["scope"]) == (previous["ctx"]["statement"], previous["ctx"]["scope"])):
             ctx = {**previous["ctx"], **(ctx or {})}
             ctx["continuation_method"] = continuation

@@ -1773,6 +1773,9 @@ class ChineseFinancialChunker(SmartChunker):
         evidence = facts[0]['evidence']
         context = '\n'.join(filter(None, (evidence['table_title'], evidence.get('unit_text'))))
         content = context + '\n' + '\n'.join(lines)
+        unassigned = table.metadata.get('financial_grid', {}).get('unassigned_text')
+        if unassigned:
+            content += '\n' + unassigned
         parent = replace(parent, content=content, end_char=len(content))
         parent.table_metadata.table_type = facts[0]['statement']
         parent.table_metadata.time_periods = self._observed_periods(facts)

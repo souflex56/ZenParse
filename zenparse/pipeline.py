@@ -172,7 +172,9 @@ class ZenPipeline:
         doc_id = file_sha256(pdf_path)
         start = perf_counter()
         if backend == "mineru":
+            from .data.pdf_row_recovery import recover_pdf_rows
             elements = mineru_tables(pdf_path, cache_dir=cache_dir, executable=executable, tier=tier)
+            elements = recover_pdf_rows(elements, pdf_path)
         elif backend == "pdfplumber":
             elements = legacy_tables(pdf_path)
         else:
